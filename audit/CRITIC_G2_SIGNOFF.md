@@ -1,3 +1,5 @@
+> **Archival Snapshot Note:** This file is preserved verbatim as the historical pre-packaging Blind-Critic Gate-3 sign-off snapshot (`<ARCHIVE_ROOT>` placeholders reflect the original isolated verification workspace); subsequent publication-packaging citation fixes are documented in `audit/CITATION_AUDIT.md`.
+
 # Blind Critic G2 — Final Post-Hotpatch Verification & Sign-Off (`CRITIC_G2_SIGNOFF.md`)
 
 **Auditor:** Blind Critic G2 (Alpöge B.6 Gate-3 Post-Hotpatch Verification)  

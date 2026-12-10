@@ -1,3 +1,5 @@
+> **Archival Snapshot Note:** This file is preserved verbatim as a historical pre-packaging technical audit snapshot (`<ARCHIVE_ROOT>` placeholders reflect the original isolated verification workspace); the authoritative publication text, live-verified bibliography, and figures reside in `paper/main.tex`, `paper/main.pdf`, `paper/references.bib`, and `audit/CITATION_AUDIT.md`.
+
 # Goal G2 Master Report — The Holographic Vacuum-Energy & Horizon-Observability Dual No-Go Theorem (`w_grav ≠ w_QED` Closure & Exact Boundary Characterization — Post-Critic-G2 Hotpatched)
 
 **Protocol:** Epistemic Swarm Protocol (Alpöge B.6 Standard — Post-Gate-3 Blind Critic G2 Hotpatch)  

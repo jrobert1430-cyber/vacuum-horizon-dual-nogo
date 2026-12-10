@@ -1,89 +1,693 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=1in]{geometry}
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=0.85in]{geometry}
+\usepackage[utf8]{inputenc}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
 \usepackage{microtype}
-\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=teal!60!black,
+  urlcolor=blue!55!black,
+  pdftitle={Holographic Vacuum-Energy Depletion, Unitary Local Degravitation, and Horizon Observability: A Dual No-Go Theorem and Exact Loophole Classification},
+  pdfauthor={Josh Roberts}
+]{hyperref}
 
-\newtheorem{theorem}{Theorem}
-\newtheorem{proposition}{Proposition}
-\newtheorem{remark}{Remark}
+\numberwithin{equation}{section}
 
-\title{\textbf{Holographic Vacuum-Energy Depletion, Unitary Local Degravitation, and Horizon Observability: A Dual No-Go Theorem and Exact Loophole Classification}}
-\author{Josh Roberts}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Convenience macros
+\newcommand{\lambdabar}{\bar{\lambda}}
+\newcommand{\Mplred}{M_{\mathrm{Pl,red}}}
+\newcommand{\rhoL}{\rho_\Lambda}
+\newcommand{\rhoSM}{\rho_{\mathrm{SM}}}
+\newcommand{\rhograv}{\rho_{\mathrm{grav}}}
+\newcommand{\Ldeg}{L_{\mathrm{deg}}}
+\newcommand{\Ffilt}{\mathcal{F}}
+\newcommand{\MeV}{\,\mathrm{MeV}}
+\newcommand{\meV}{\,\mathrm{meV}}
+\newcommand{\GeV}{\,\mathrm{GeV}}
+\newcommand{\keV}{\,\mathrm{keV}}
+\newcommand{\eV}{\,\mathrm{eV}}
+\newcommand{\um}{\,\mu\mathrm{m}}
+\newcommand{\nm}{\,\mathrm{nm}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\cm}{\,\mathrm{cm}}
+\newcommand{\AU}{\,\mathrm{AU}}
+\newcommand{\pc}{\,\mathrm{pc}}
+\newcommand{\Mpc}{\,\mathrm{Mpc}}
+\newcommand{\Gpc}{\,\mathrm{Gpc}}
+
+\title{\vspace{-1.2em}\textbf{Holographic Vacuum-Energy Depletion, Unitary Local Degravitation, and Horizon Observability: A Dual No-Go Theorem and Exact Loophole Classification}}
+
+\author{Josh Roberts\thanks{Standalone reproducibility package, verified scripts, and Lean~4.36.0 proof archive (\texttt{G2\_Dual\_NoGo\_Theorem.lean}, SHA-256 \texttt{1de0690a7be69fd1\allowbreak ea260863562166a0\allowbreak 96498e87ad2453dd\allowbreak d6ff1db782d58d94}).}}
+
 \date{December 10, 2026}
 
 \begin{document}
 \maketitle
+\thispagestyle{plain}
 
 \begin{abstract}
-Universal Cohen--Kaplan--Nelson (CKN) proper-time depletion ($w_{\mathrm{QED}}=w_{\mathrm{grav}}\in[0,1]$) is ruled out by 48--52 orders of magnitude in vacuum energy density by precision lepton anomalous magnetic moments, which enforce $\rho_{\mathrm{SM}}^{1/4}\ge 3.3729\,\mathrm{GeV}$ ($5.140\times 10^{48}\,\rho_\Lambda$) from $|\delta a_e|\le 10^{-12}$ up to $22.0541\,\mathrm{GeV}$ ($9.394\times 10^{51}\,\rho_\Lambda$) from $|\delta a_\mu|\le 10^{-9}$. We close every unitary local realization of the split-sector escape hatch $w_{\mathrm{grav}}\neq w_{\mathrm{QED}}$ across 44 decades of distance ($10^{-18}\,\mathrm{m}$ to $H_0^{-1}$), backed by exact 2D-Fourier finite-plate E\"ot-Wash torque convolutions, probe-matched LVK GWTC-3/GWTC-4.0 (arXiv:2603.19020) / INPOP21a / PEP radar bounds, and a standalone zero-Mathlib Lean~4.36.0 proof archive (\texttt{G2\_Dual\_NoGo\_Theorem.lean}, 1,345 lines, 21 main theorems, 0 \texttt{sorry}, SHA-256 \texttt{1de0690a\ldots}). First, a Monotone-Ratio Neyman--Pearson theorem applied to finite-plate tungsten torque convolution reveals an honest graviton-only E\"ot-Wash window $\Lambda_{\mathrm{UV,grav}}\ge 4.323$--$6.350\,\mathrm{meV}$ ($0.044$--$0.204\,\rho_\Lambda$) while excluding exponential weights at $24.48\,\mathrm{meV}$ ($90.24\,\rho_\Lambda$); Case~1 fails strictly from uncanceled SM loops. Second, K\"all\'en--Lehmann positivity restricts local degravitation filters $\mathcal{F}(k_E^2)=[1+(m_g^2/k_E^2)^p]^{-1}$ to $p\le 1$, maximizing $L_{\mathrm{deg}}\le 73.16\,\mathrm{m}$ ($a_e$) at $p=1$; probe-matched GW and ephemeris bounds exclude unitary local degravitation by 28--47 orders of magnitude in $\rho_{\mathrm{vac}}$, while a machine-checked Universal Rational Vainshtein Collapse Theorem proves $r_V\le \max(r_s,L_{\mathrm{deg}})$ for all rational $q=a/b>1$ ($r_V(\oplus)=3.62\,\mathrm{m}$, $r_V(\odot)=251.0\,\mathrm{m}\ll 1\,\mathrm{AU}$). Third, invoking von~Laue's virial theorem, we show that MICROSCOPE ($|\eta|\le 6.882\times 10^{-15}$) does not constrain disconnected $w=-1$ vacuum bubbles ($\eta\equiv 0$), but rules out non-universal coupling of connected $q\neq 0$ matter radiative self-energies by $2.3\times 10^5$--$1.1\times 10^{11}$. Finally, we classify the exact four surviving loophole families, led by global $k=0$ sequestering and super-unitary $p\ge 2$ fakeons ($L_{\mathrm{deg}}=736.4\,\mathrm{AU}$ at $p=2$).
+Universal Cohen--Kaplan--Nelson (CKN) holographic UV/IR depletion applied identically to Standard Model (SM) and graviton loops via a Schwinger proper-time weight ($w_{\mathrm{QED}} = w_{\mathrm{grav}} \in [0, 1]$) is ruled out by 48--52 orders of magnitude in vacuum energy density by lepton anomalous magnetic moments ($a_e, a_\mu$), which enforce an uncanceled SM vacuum floor $\rhoSM^{1/4} \ge 3.3729\GeV$ ($5.140\times 10^{48}\,\rhoL$) from $|\delta a_e| \le 10^{-12}$ up to $22.0541\GeV$ ($9.394\times 10^{51}\,\rhoL$) from $|\delta a_\mu| \le 10^{-9}$, relative to Planck~2018 $\rhoL^{1/4} = 2.240120\meV$. We close every unitary local realization of the remaining split-sector escape hatch $w_{\mathrm{grav}} \neq w_{\mathrm{QED}}$ across 44 decades of length scale ($10^{-18}\,\mathrm{m}$ to $H_0^{-1}$), backed by exact 2D-Fourier finite-plate E\"ot-Wash convolutions, probe-matched LVK GWTC-3, GWTC-4.0~(O4a), INPOP21a, and PEP radar bounds, and a standalone zero-Mathlib Lean~4.36.0 proof archive (\texttt{G2\_Dual\_NoGo\_Theorem.lean}, 1,345 lines, 21 main theorems, 0 \texttt{sorry}).
+
+First (\textbf{Case~1: Pure Graviton-Sector Depletion}), a Monotone-Ratio Neyman--Pearson theorem (2,500-bin HiGHS LP gap $1.20\times 10^{-5}$, proved in Lean) applied to exact 2D-Fourier finite-plate tungsten disk convolution reveals an \emph{honest graviton-only E\"ot-Wash open window} $\Lambda_{\mathrm{UV,grav}} \ge 4.323\text{--}4.580\meV$ ($0.0439\text{--}0.0553\,\rhoL$) at $52\um$ and $6.350\meV$ ($0.2044\,\rhoL$) at $100\um$, while excluding smooth exponential weights $w_{\mathrm{exp}}$ at $24.48\meV$ ($90.24\,\rhoL$) via Adelberger et al.\ (2007) $k=3$. Case~1 fails strictly because uncanceled SM loops enforce $\rho_{\mathrm{tot}} \ge 5.140\times 10^{48}\,\rhoL$.
+
+Second (\textbf{Case~2A: Unitary Local Degravitation and Vainshtein Collapse}), K\"all\'en--Lehmann positivity restricts local infrared filters $\Ffilt(k_E^2) = [1 + (m_g^2/k_E^2)^p]^{-1}$ to $p \le 1$, maximizing the screening length at $p = 1$: $\Ldeg \le 73.16\,\mathrm{m}$ ($a_e$) and $1.71\,\mathrm{m}$ ($a_\mu$), collapsing to $3.23\times 10^{-23}\,\mathrm{m}$ at DGP $p = 1/2$. Probe-matched observational ceilings rule out unitary local degravitation by \textbf{28--47 orders of magnitude in $\rho_{\mathrm{vac}}$}: LVK GWTC-3 ($231.5\eV$, $4.51\times 10^{28}\times$), GWTC-4.0~O4a ($284.6\eV$, $1.97\times 10^{28}\times$), INPOP21a ($65.27\eV$, $7.13\times 10^{30}\times$), LVK $p=1/2$ continuum ($1.140\eV$, $7.65\times 10^{37}\times$) and physical-$v_g$ LIV ($1.060\eV$, $1.02\times 10^{38}\times$), and Battat et al.\ PEP radar DGP ($5.715\meV$, $1.21\times 10^{47}\times$). We prove a \textbf{Universal Rational Vainshtein Collapse Theorem} in Lean for every rational $q = a/b > 1$: $r_V \le \max(r_s, \Ldeg)$, yielding $r_V(\oplus) = 3.62\,\mathrm{m}$ and $r_V(\odot) = 251.0\,\mathrm{m} \ll 1\AU$, and closing large-$c_3$, helicity-2, void-chameleon, and nonlocal proper-time (timelike blowup $\ge 10^{+5303}$ at $1\eV$) escapes.
+
+Third (\textbf{Case~2B: von~Laue Re-Scoping of MICROSCOPE}), by von~Laue's virial theorem ($\int d^3x\,T_{ij} = 0$), disconnected $w = -1$ vacuum bubbles give exact $\eta \equiv 0$ and are \emph{not} constrained by MICROSCOPE ($|\eta| \le 6.882\times 10^{-15}$), which instead excludes non-universal coupling of \emph{connected $q \neq 0$ matter radiative self-energies} by $2.30\times 10^5\times$ ($1s$ Lamb) to $1.12\times 10^{11}\times$ (QCD binding), including $1.23\times 10^9\times$ for exact Angeli--Marinova Uehling vacuum polarization. Finally, we classify the \textbf{exact four surviving loophole classes}: (1) global $k = 0$ sequestering, (2) super-unitary $p \ge 2$ fakeons ($\Ldeg = 736.4\AU$ at $p=2$, $40.92\pc$ at $p=3$), (3) time-dependent scalar self-tuning / discrete flux landscapes, and (4) multi-particle Fock-space CKN bounds.
 \end{abstract}
 
-\section{Introduction and Scope Boundaries}
-Once precision QED ($a_e,a_\mu$) eliminates universal Schwinger proper-time UV/IR depletion ($w_{\mathrm{QED}}=w_{\mathrm{grav}}\in[0,1]$), attempts to rescue holographic vacuum-energy depletion or gravitational screening invoke a split sector $w_{\mathrm{grav}}\neq w_{\mathrm{QED}}$: (Case~1) depleting only graviton loops at sub-millimeter scales; (Case~2A) locally degravitating all vacuum energy via an IR-filtered graviton propagator $\mathcal{F}(k^2)$ with nonlinear Vainshtein screening~\cite{DHK2007}; or (Case~2B) decoupling radiative energy from gravity while preserving Equivalence Principle tests. This work establishes a rigorous dual no-go across all unitary local realizations and separates genuine obstructions from common overclaims.
+\vspace{0.4em}
+\noindent\textbf{Subject Classes:} \texttt{hep-th} (High Energy Physics -- Theory); \texttt{gr-qc} (General Relativity and Quantum Cosmology); \texttt{hep-ph} (High Energy Physics -- Phenomenology).
 
-\paragraph{Explicit Scope Boundaries.}
-(1) E\"ot-Wash alone does \emph{not} exclude $\rho_{\mathrm{grav}}\le\rho_\Lambda$ for sharp proper-time weights; Case~1 fails solely from uncanceled SM vacuum energy. (2) By von~Laue's virial theorem ($\int d^3x\,T_{ij}=0$), MICROSCOPE does \emph{not} rule out pure disconnected $w=-1$ vacuum-bubble decoupling ($G_{\mathrm{vac}}=0\implies \eta\equiv 0$); it constrains only connected $q\neq 0$ matter radiative self-energies ($w=0$). (3) Our no-go isolates four exact surviving classes outside unitary local single-particle dynamics.
+\clearpage
+\tableofcontents
+\vspace{1.0em}
+\hrule
+\vspace{1.0em}
 
-\section{Case 1: Finite-Plate E\"ot-Wash Bounds and Uncanceled SM Loops}
+% ============================================================================
+\section{Introduction, Baseline Anchors, and Scope Boundaries}
+\label{sec:intro}
+% ============================================================================
+
+\subsection{The Radiative Cosmological Constant Problem and the CKN Baseline}
+The radiative stability of the cosmological constant remains one of the sharpest quantitative crises in fundamental physics~\cite{Weinberg1989,Polchinski2006}. In Planck~2018 cosmology~\cite{Planck2018} anchored to CODATA~2022 fundamental constants~\cite{CODATA2022}, the observed dark-energy density is
+\begin{equation}
+  \rhoL = 3\Mplred^2 H_\Lambda^2 = \left(2.240120\meV\right)^4,
+  \label{eq:rhoL}
+\end{equation}
+where $\Mplred = M_{\mathrm{Pl}}/\sqrt{8\pi} = 2.4353232\times 10^{18}\GeV$, $H_0 = 67.4\,\mathrm{km\,s^{-1}\,Mpc^{-1}} = 1.43772\times 10^{-33}\eV$, $\Omega_\Lambda = 0.6847$, $H_\Lambda = H_0\sqrt{\Omega_\Lambda} = 1.18967\times 10^{-33}\eV$, and the associated dark-energy length scale is $\lambda_{\mathrm{DE}} = \hbar c/\rhoL^{1/4} = 88.088\um$.
+
+Two broad non-fine-tuned paradigms have been proposed to bridge the chasm between Standard Model (SM) quantum vacuum fluctuations and Eq.~\eqref{eq:rhoL}:
+\begin{enumerate}
+  \item \textbf{Holographic UV/IR Loop Depletion (Cohen--Kaplan--Nelson, CKN)~\cite{CKN1999}:} Requiring that a quantum field theory in a causal box of size $L$ avoid gravitational collapse into a black hole imposes a UV/IR correlation $\Lambda_{\mathrm{UV}}^4 \lesssim \Mplred^2 L^{-2}$. For $L \sim H_0^{-1}$, this scales naturally to $\rhoL$, motivating phenomenological implementations that deplete one-loop mode sums via a Schwinger proper-time weight $w(s = 1/\tau) \in [0, 1]$~\cite{Schwinger1951}.
+  \item \textbf{Infrared Gravitational Screening (Degravitation)~\cite{ADDG2002,DHK2007}:} Rather than eliminating SM vacuum loops, Newton's constant is promoted to a scale-dependent high-pass filter $G_{\mathrm{eff}}(k_E^2) = G_N\,\Ffilt(k_E^2)$ that suppresses the gravitational response to ultra-long-wavelength ($k_E \to 0$) vacuum energy while aiming to recover General Relativity (GR) at laboratory and planetary distances via nonlinear Vainshtein screening~\cite{Vainshtein1972,BabichevDeffayet2013}.
+\end{enumerate}
+
+When holographic proper-time depletion is applied universally across the SM and gravitational sectors ($w_{\mathrm{QED}} = w_{\mathrm{grav}} \in [0, 1]$), precision lepton anomalous magnetic moments ($a_e, a_\mu$)~\cite{Fan2023,MuonG2_2023,MuonG2_2025} decisively close the mechanism. For a Schwinger proper-time UV cutoff $\Lambda_{\mathrm{UV,QED}}$ acting on the one-loop QED photon propagator, the leading shift to the anomalous magnetic moment of a lepton of mass $m_\ell$ obeys $|\delta a_\ell| = \frac{\alpha}{3\pi}\,(m_\ell / \Lambda_{\mathrm{UV,QED}})^2$ (with $\alpha^{-1} = 137.036$, $m_e = 0.5110\MeV$, and $m_\mu = 105.658\MeV$), which by Neyman--Pearson sharp-step optimality minimizes the one-loop proper-time vacuum energy over all box-constrained weights $w_{\mathrm{QED}}(s) \in [0, 1]$. Consequently, any non-negative proper-time photon weight surviving the experimental bounds $|\delta a_e| \le 10^{-12}$, Fan et al.\ (2023) $|\delta a_e| \le 1.3\times 10^{-13}$~\cite{Fan2023}, or $|\delta a_\mu| \le 10^{-9}$~\cite{MuonG2_2023,MuonG2_2025} obeys an irreducible proper-time QED vacuum-energy floor (summarized in Table~\ref{tab:constants}):
+\begin{align}
+  |\delta a_e| \le 10^{-12}: &\quad \Lambda_{\mathrm{UV,QED}} \ge 14.2189\GeV, \quad \rhoSM^{1/4} \ge 3.3729\GeV \quad (5.140\times 10^{48}\,\rhoL), \label{eq:ae_floor}\\
+  \text{Fan '23 } |\delta a_e| \le 1.3\times 10^{-13}: &\quad \Lambda_{\mathrm{UV,QED}} \ge 39.44\GeV, \quad \rhoSM^{1/4} \ge 9.355\GeV \quad (3.042\times 10^{50}\,\rhoL), \label{eq:fan_floor}\\
+  |\delta a_\mu| \le 10^{-9}: &\quad \Lambda_{\mathrm{UV,QED}} \ge 92.9718\GeV, \quad \rhoSM^{1/4} \ge 22.0541\GeV \quad (9.394\times 10^{51}\,\rhoL). \label{eq:amu_floor}
+\end{align}
+Here the conversion between a sharp proper-time UV cutoff $\Lambda_{\mathrm{UV}}$ and one-loop four-dimensional proper-time vacuum density for a single bosonic spin-2 / gauge degree of freedom follows $\rho = \Lambda_{\mathrm{UV}}^4 / (32\pi^2)$, with $(32\pi^2)^{1/4} = 4.215629$.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Verified Numerical Value & Source / Convention \\
+\midrule
+$\hbar c$ & $1.973269804\times 10^{-7}\eV\cdot\mathrm{m}$ & CODATA~2022~\cite{CODATA2022} \\
+$M_{\mathrm{Pl}}$ / $\Mplred$ & $1.22089\times 10^{19}\GeV$ / $2.4353232\times 10^{18}\GeV$ & CODATA~2022~\cite{CODATA2022} \\
+$H_0$ / $\Omega_\Lambda$ / $H_\Lambda$ & $67.4\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ / $0.6847$ / $1.18967\times 10^{-33}\eV$ & Planck~2018~\cite{Planck2018} \\
+$R_H = H_0^{-1}$ / $L_\Lambda = H_\Lambda^{-1}$ & $1.37250\times 10^{26}\,\mathrm{m}$ ($4.448\Gpc$) / $1.65867\times 10^{26}\,\mathrm{m}$ & Planck~2018~\cite{Planck2018} \\
+$\rhoL^{1/4}$ / $\lambda_{\mathrm{DE}}$ & $2.240120\meV$ / $88.088\um$ & Eq.~\eqref{eq:rhoL} \\
+QED $a_e$ floor ($|\delta a_e|\le 10^{-12}$) & $\rhoSM^{1/4} \ge 3.3729\GeV$ ($5.1396\times 10^{48}\,\rhoL$) & Proper-time QED baseline \\
+QED Fan '23 ($|\delta a_e|\le 1.3\times 10^{-13}$) & $\rhoSM^{1/4} \ge 9.355\GeV$ ($3.0415\times 10^{50}\,\rhoL$) & Fan et al.~\cite{Fan2023} \\
+QED $a_\mu$ floor ($|\delta a_\mu|\le 10^{-9}$) & $\rhoSM^{1/4} \ge 22.0541\GeV$ ($9.3945\times 10^{51}\,\rhoL$) & Muon $g-2$~\cite{MuonG2_2023,MuonG2_2025} \\
+MICROSCOPE 95\% CI envelope & $|\eta(\mathrm{Ti},\mathrm{Pt})| \le 6.882\times 10^{-15}$ (folded: $6.094\times 10^{-15}$) & Touboul et al.~\cite{MICROSCOPE2022} \\
+\bottomrule
+\end{tabular}
+\caption{Physical constants, cosmological anchors, and verified benchmark floors used identically across our Python verification scripts (\texttt{verify/shard\_a\_eotwash\_degrav.py}, \texttt{verify/shard\_b\_lvk\_vainshtein.py}) and Lean~4.36.0 integer brackets.}
+\label{tab:constants}
+\end{table}
+
+\subsection{The Split-Sector Escape Hatch (\texorpdfstring{$w_{\mathrm{grav}} \neq w_{\mathrm{QED}}$}{w\_grav != w\_QED}) and Paper Roadmap}
+Once Eqs.~\eqref{eq:ae_floor}--\eqref{eq:amu_floor} rule out universal proper-time depletion, model builders routinely turn to a split-sector ansatz $w_{\mathrm{grav}} \neq w_{\mathrm{QED}}$, which bifurcates exhaustively into three physical branches:
+\begin{itemize}
+  \item \textbf{Case~1 (Pure Graviton-Sector UV Depletion):} Retain standard QED ($w_{\mathrm{QED}} \equiv 1$) and modify only the graviton propagator below the E\"ot-Wash submillimeter threshold ($\sim 52\um$)~\cite{Lee2020,Tan2020,Kapner2007,Adelberger2007,Chen2016}.
+  \item \textbf{Case~2A (Unitary Local IR Degravitation + Vainshtein Screening):} Filter out all long-wavelength vacuum energy via a local Lorentz-invariant spin-2 propagator $\mathcal{F}(k_E^2)/k_E^2$, invoking nonlinear Vainshtein screening~\cite{DGP2000,DGZ2003,DHK2007,dRGT2011,Vainshtein1972,BabichevDeffayet2013} or nonlocal proper-time exponential form factors to reconcile short-distance screening with Solar-System and gravitational-wave (GW) tests~\cite{Bertotti2003,Battat2008,GW170817,Will2018,INPOP19a,INPOP21a,GWTC3,GWTC4}.
+  \item \textbf{Case~2B (Non-Universal Coupling of Radiative Energy vs.\ Equivalence Principle):} Decouple radiative energy from gravity while confronting Weak Equivalence Principle (WEP) bounds from MICROSCOPE~\cite{MICROSCOPE2022}.
+\end{itemize}
+
+The overarching multi-scale landscape of our results across 44 decades of length scale ($10^{-18}\,\mathrm{m}$ to $H_0^{-1}$) is synthesized in Figure~\ref{fig:map}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_44decade_exclusion_map.pdf}
+\caption{\textbf{44-decade multi-scale exclusion map} from sub-fermi QED scales ($10^{-18}\,\mathrm{m}$) to the cosmic horizon ($H_0^{-1} \approx 1.37\times 10^{26}\,\mathrm{m}$). The horizontal red lines denote the uncanceled SM vacuum floors from $a_e$ ($3.373\GeV$, $5.14\times 10^{48}\,\rhoL$) and $a_\mu$ ($22.054\GeV$, $9.39\times 10^{51}\,\rhoL$), contrasted with Planck~2018 $\rhoL^{1/4}=2.240\meV$. Solid blue and dot-dashed orange trajectories display the exact unitary local degravitation screening relations $\rhoSM^{1/4}(\Ldeg) = [\rhoL(1+(L_\Lambda/\Ldeg)^{2p})]^{1/4}$ for $p=1$ (unitarity maximum) and $p=1/2$ (DGP). Intersecting the $p=1$ trajectory with QED $a_e$ pins $\Ldeg \le 73.16\,\mathrm{m}$ and collapses Vainshtein screening to $r_V(\oplus)=3.62\,\mathrm{m}$ and $r_V(\odot)=251\,\mathrm{m}$, creating a 28--47 order-of-magnitude density chasm against probe-matched LVK GWTC-3, GWTC-4.0~O4a, INPOP21a, and Battat PEP radar ceilings. Green regions and dashed curves mark the exact surviving boundaries: the honest Case~1 graviton-only E\"ot-Wash window (fatal only due to uncanceled SM loops), Loophole~2 super-unitary fakeons ($p=2$: $736.4\AU$; $p=3$: $40.92\pc$), and Loophole~1 global $k=0$ sequestering.}
+\label{fig:map}
+\end{figure}
+
+\subsection{Explicit Scope Boundaries: Separating Genuine No-Gos from Overclaims}
+A central contribution of this work is not merely proving exclusions, but drawing razor-sharp boundaries that refute two widespread overclaims in the literature:
+\begin{remark}[Non-Overclaim Guardrails]
+\label{rem:scope}
+\begin{enumerate}
+  \item \emph{E\"ot-Wash alone does \textbf{not} rule out $\rhograv \le \rhoL$ for sharp proper-time weights.} Exact 2D-Fourier finite-plate tungsten disk convolution reveals an open graviton-only window $\rhograv \ge 0.0439\text{--}0.2044\,\rhoL$ (Section~\ref{sec:case1}). Any rigorous no-go against Case~1 must cite the uncanceled SM vacuum floor $\rhoSM \ge 5.140\times 10^{48}\,\rhoL$, not short-range torsion-balance tests alone.
+  \item \emph{MICROSCOPE does \textbf{not} rule out disconnected $w = -1$ vacuum-bubble decoupling.} By von~Laue's virial theorem~\cite{vonLaue1911} ($\int d^3x\,T_{ij} = 0$), bound-state radiative energies carry dust equation of state ($w = 0$), whereas disconnected vacuum bubbles carry $T_{\mu\nu}^{\mathrm{vac}} = -\rho_{\mathrm{vac}} g_{\mu\nu}$ ($w = -1$) and yield exact $\eta \equiv 0$ in trace-free/unimodular GR~\cite{Unruh1989} and Kaloper--Padilla sequestering~\cite{KP2014a,KP2014b,KPSZ2016}. MICROSCOPE rigorously constrains only \emph{connected $q \neq 0$ matter radiative self-energies} ($G_{\mathrm{rad,matter}} \neq G_{\mathrm{bare}}$) (Section~\ref{sec:case2b}).
+  \item \emph{Exact surviving loophole classes.} Our dual no-go applies to unitary, local, single-particle proper-time/propagator modifications and explicitly preserves four surviving mechanism classes (Section~\ref{sec:loopholes}).
+\end{enumerate}
+\end{remark}
+
+% ============================================================================
+\section{Case 1: Pure Graviton-Sector Proper-Time Depletion and Finite-Plate E\"ot-Wash Bounds}
+\label{sec:case1}
+% ============================================================================
+
+\subsection{Schwinger Proper-Time Representation and Point-Mass Kernels}
+Consider an arbitrary Schwinger proper-time weight $w_{\mathrm{grav}}(s = 1/\tau) \in [0, 1]$ modifying the Euclidean static graviton propagator~\cite{Schwinger1951}:
+\begin{equation}
+  D_{\mathrm{grav}}(k^2) = \int_0^\infty \frac{ds}{s^2}\, w_{\mathrm{grav}}(s)\, e^{-k^2 / s},
+  \qquad
+  \rhograv[w_{\mathrm{grav}}] = \frac{1}{16\pi^2} \int_0^\infty ds\, s\, w_{\mathrm{grav}}(s).
+  \label{eq:pt_grav}
+\end{equation}
+The unit-weight limit $w_{\mathrm{grav}}(s) \equiv 1$ recovers the massless Newtonian propagator $D_N(k^2) = 1/k^2$. Performing the exact three-dimensional Fourier transform for two point masses separated by distance $r$ yields
+\begin{equation}
+  \frac{V(r)}{V_N(r)} = \int_0^\infty ds\,w_{\mathrm{grav}}(s)\,K_V(r, s),
+  \qquad
+  \frac{F(r)}{F_N(r)} = \int_0^\infty ds\,w_{\mathrm{grav}}(s)\,K_F(r, s),
+\end{equation}
+with normalized positive kernels ($\int_0^\infty ds\,K_{V,F}(r,s) = 1$):
+\begin{equation}
+  K_V(r, s) = \frac{r}{2\sqrt{\pi}\,s^{1/2}}\, e^{-r^2 s / 4},
+  \qquad
+  K_F(r, s) = \frac{r^3 s^{1/2}}{4\sqrt{\pi}}\, e^{-r^2 s / 4}.
+  \label{eq:point_kernels}
+\end{equation}
+Crucially, the Schwinger proper-time representation is distinct from a sharp three-dimensional momentum cutoff $\mathcal{W}(k) = \mathbf{1}_{k \le \Lambda}$, which yields $V(r)/V_N(r) = \frac{2}{\pi}\operatorname{Si}(\Lambda r)$ and unattenuated $\mathcal{O}(1)$ Gibbs force oscillations $F(r)/F_N(r) = \frac{2}{\pi}[\operatorname{Si}(\Lambda r) - \sin(\Lambda r)]$ (reaching $1.3169$ at $\Lambda r = 100$, verified to $2.56\times 10^{-16}$ in \texttt{verify/shard\_a\_eotwash\_degrav.py}).
+
+Both point-mass kernels in Eq.~\eqref{eq:point_kernels} satisfy global strict log-ratio monotonicity against the vacuum-energy weight density $c(s) = s$:
+\begin{equation}
+  \frac{\partial}{\partial s} \ln\!\left(\frac{K_V(r, s)}{s}\right) = -\frac{3}{2s} - \frac{r^2}{4} < 0,
+  \qquad
+  \frac{\partial}{\partial s} \ln\!\left(\frac{K_F(r, s)}{s}\right) = -\frac{1}{2s} - \frac{r^2}{4} < 0 \quad (\forall\, s > 0).
+  \label{eq:monotone_point}
+\end{equation}
+
+\subsection{Exact 2D-Fourier Finite-Plate Tungsten Disk Convolution}
+Pointwise force-matching at $r = 52\um$ is gauge- and geometry-dependent and can misestimate actual torsion-balance limits by factors of $\mathcal{O}(2\text{--}10)$. To obtain an experimentally faithful bound matching the E\"ot-Wash apparatus of Lee et al.~\cite{Lee2020}, we model the periodic tungsten attractor and detector disks of thickness $d \in \{50, 100\}\um$, ring radius $R = 25\mm$, face-to-face separation $s_{\mathrm{gap}} = 52\um$, and azimuthal harmonic order $m \in \{18, 120\}$ ($k_\parallel = m/R \in \{0.72, 4.80\}\mm^{-1}$).
+
+In transverse Fourier space, the longitudinal Green's function $G_{k_\parallel}(z) = \int \frac{dk_z}{2\pi}\,e^{i k_z z} D_{\mathrm{grav}}(k_\parallel^2 + k_z^2)$ for a proper-time weight $w_{\mathrm{grav}}(s')$ integrates exactly over the two parallel slabs $z_1 \in [-d, 0]$ and $z_2 \in [s_{\mathrm{gap}}, s_{\mathrm{gap}}+d]$, yielding the normalized finite-plate torque functional $\tau[w]/\tau_N = \int_0^\infty ds'\, w_{\mathrm{grav}}(s')\, K_{\mathrm{plate}}(s'; k_\parallel, s_{\mathrm{gap}}, d)$ with
+\begin{equation}
+  K_{\mathrm{plate}}(s'; k_\parallel, s_{\mathrm{gap}}, d)
+  = \frac{e^{-k_\parallel^2 / s'}}{2\sqrt{\pi}\,(s')^{3/2}}\,
+    \frac{J_{\mathrm{slab}}(s'; s_{\mathrm{gap}}, d)}{I_N(k_\parallel, s_{\mathrm{gap}}, d)},
+  \label{eq:K_plate}
+\end{equation}
+where $I_N(k_\parallel, s_{\mathrm{gap}}, d) = \frac{1}{2 k_\parallel^3} e^{-k_\parallel s_{\mathrm{gap}}} (1 - e^{-k_\parallel d})^2$ is the exact Newtonian slab normalization, and
+\begin{equation}
+  J_{\mathrm{slab}}(s'; s_{\mathrm{gap}}, d) = \Psi(s_{\mathrm{gap}}; s') - 2\Psi(s_{\mathrm{gap}} + d; s') + \Psi(s_{\mathrm{gap}} + 2d; s'),
+\end{equation}
+with the exact second complementary antiderivative
+\begin{equation}
+  \Psi(z; s') = \int_z^\infty du \int_u^\infty dv\, e^{-v^2 s'/4}
+              = \frac{2}{s'}\,e^{-z^2 s'/4} - z\sqrt{\frac{\pi}{s'}}\,\operatorname{erfc}\!\left(\frac{z\sqrt{s'}}{2}\right).
+\end{equation}
+The exact fractional torque deficit of a standard Yukawa perturbation $V_{\mathrm{Yuk}}(r) = \alpha\,V_N(r)\,e^{-r/\lambda}$ (mass $M = \hbar c/\lambda$, $\kappa = \sqrt{k_\parallel^2 + M^2}$) is
+\begin{equation}
+  \frac{\Delta\tau_{\mathrm{Yuk}}}{\tau_N}
+  = |\alpha|\left(\frac{k_\parallel}{\kappa}\right)^3
+    e^{-(\kappa - k_\parallel)s_{\mathrm{gap}}}
+    \left(\frac{1 - e^{-\kappa d}}{1 - e^{-k_\parallel d}}\right)^2.
+  \label{eq:dtau_yuk}
+\end{equation}
+As a smoking-gun control check, integrating the single Pauli--Villars weight $1 - w_{\mathrm{PV}}(s') = e^{-M^2/s'}$ against Eq.~\eqref{eq:K_plate} reproduces Eq.~\eqref{eq:dtau_yuk} to $0.0\text{--}1.06\times 10^{-15}$ relative error across all five plate configurations, while $\int_0^\infty ds'\,K_{\mathrm{plate}}(s') = 1$ holds to $< 10^{-11}$.
+
+\subsection{Monotone-Ratio Neyman--Pearson Optimality and the Open Graviton-Only Window}
+Minimizing the graviton vacuum density $\rhograv[w]$ over all box-constrained weights $w_{\mathrm{grav}}(s') \in [0, 1]$ subject to a bounded torque deficit $\Delta\tau[w]/\tau_N = \int_0^\infty ds'\,(1 - w_{\mathrm{grav}}(s')) K_{\mathrm{plate}}(s') \le \varepsilon$ is a linear program governed by the Neyman--Pearson lemma~\cite{NeymanPearson1933}.
+
+\begin{theorem}[Monotone-Ratio Neyman--Pearson Optimality]
+\label{thm:np}
+Let $c_i > 0$ (vacuum density weights) and $k_i \ge 0$ (observable deficit kernel) on discrete bins $i \in \{0, \dots, n-1\}$ satisfy strict ratio monotonicity $k_i / c_i \ge k_j / c_j$ for all $i < j$ (exact cross-multiplied integer form $k_j c_i \le k_i c_j$). Among all box-feasible weights $w_i \in [0, D]$ with fixed vacuum budget $\sum_i c_i w_i \le \sum_i c_i w^\star_i$, the sharp step cutoff
+\begin{equation}
+  w^\star_i = \begin{cases} D, & i < m, \\ w^\star_m \in [0, D], & i = m, \\ 0, & i > m, \end{cases}
+\end{equation}
+globally minimizes the observable deficit $\sum_i k_i (D - w_i)$. Moreover, any non-step box-feasible weight admits a box-preserving $\Delta\rho = 0$ swap that strictly reduces the deficit; dropping non-negativity ($w_i < 0$, ghost modes) breaks optimality.
+\end{theorem}
+
 \begin{sloppypar}
-For Schwinger proper-time weights $w_{\mathrm{grav}}(s=1/\tau)\in[0,1]$, $D_{\mathrm{grav}}(k^2)=\int_0^\infty \frac{ds}{s^2}w_{\mathrm{grav}}(s)e^{-k^2/s}$ and $\rho_{\mathrm{grav}}[w]=\frac{1}{16\pi^2}\int_0^\infty ds\,s\,w_{\mathrm{grav}}(s)$. Exact 2D-Fourier finite-plate convolution of E\"ot-Wash tungsten disks (gap $s=52\,\mu\mathrm{m}$, thickness $d\in\{50,100\}\,\mu\mathrm{m}$, $m\in\{18,120\}$) preserves monotone-ratio Neyman--Pearson optimality (2,500-bin HiGHS LP gap $1.20\times 10^{-5}$; Lean \texttt{neyman\_pearson\_sharp\_cutoff\_optimal}), yielding an open graviton-only sharp-step window $\Lambda_{\mathrm{UV,grav}}\ge 4.323$--$4.580\,\mathrm{meV}$ ($0.0439$--$0.0553\,\rho_\Lambda$) at Lee~2020~\cite{Lee2020} ($52\,\mu\mathrm{m}$) and $6.350\,\mathrm{meV}$ ($0.2044\,\rho_\Lambda$) at $100\,\mu\mathrm{m}$, whereas smooth exponential $w_{\mathrm{exp}}(s)=e^{-s/\Lambda^2}$ is ruled out at $\Lambda\ge 24.48\,\mathrm{meV}$ ($90.24\,\rho_\Lambda$) by Adelberger et al.~\cite{Adelberger2007} $k=3$. Case~1 fails fatally strictly because uncanceled SM loops enforce $\rho_{\mathrm{tot}}\ge 5.140\times 10^{48}\,\rho_\Lambda$ ($a_e$) to $9.394\times 10^{51}\,\rho_\Lambda$ ($a_\mu$).
+The finite discrete optimality theorem, box-feasible strict swap uniqueness, and a constructive 2-bin ghost counterexample ($w_{\mathrm{ghost}}(1) = -1$ beating the sharp cutoff $3 < 5$ at equal $\rho$) are machine-checked in \texttt{G2\_Dual\_NoGo\_Theorem.lean} (\texttt{neyman\_\allowbreak pearson\_\allowbreak sharp\_\allowbreak cutoff\_\allowbreak optimal}, \texttt{neyman\_\allowbreak pearson\_\allowbreak strict\_\allowbreak swap\_\allowbreak improvement}, \texttt{neyman\_\allowbreak pearson\_\allowbreak fails\_\allowbreak without\_\allowbreak nonnegativity}). On the continuous finite-plate kernel $K_{\mathrm{plate}}(s')$, $K_{\mathrm{plate}}(s')/s'$ is strictly decreasing for all UV scales $s' > s'_{\mathrm{peak}} \approx (0.595\meV)^2$ (for $m=120$) and $(0.090\meV)^2$ (for $m=18$). An independent 2,500-bin HiGHS linear program over $w_{\mathrm{grav}}(s') \in [0, 1]$ recovers the analytical sharp step $\mathbf{1}_{[0,\Lambda^2]}$ with exactly one step transition and relative vacuum-density gap $1.20\times 10^{-5}$ (at $52\um$) and $4.24\times 10^{-6}$ (at $100\um$).
 \end{sloppypar}
 
-\section{Case 2A: Unitary Local Degravitation (\texorpdfstring{$p\le 1$}{p <= 1}) and Rational Vainshtein Collapse}
-\begin{theorem}[Unitarity Ceiling, Probe-Matched Obstruction, and Rational Vainshtein Collapse]
-\emph{(Machine-checked in \texttt{G2\_Dual\_NoGo\_Theorem.lean}.)}
-\begin{enumerate}
-\item For any unitary spin-2 spectral representation $D(k_E^2)=\mathcal{F}(k_E^2)/k_E^2=\int_0^\infty d\mu^2\,\frac{\rho(\mu^2)}{k_E^2+\mu^2}$ ($\rho\ge 0$, $\int\rho=1$), Stieltjes positivity forces $p\le 1$ in $\mathcal{F}(k_E^2)=[1+(m_g^2/k_E^2)^p]^{-1}$.
-\item Screening $\rho_{\mathrm{SM}}\ge (3.3729\,\mathrm{GeV})^4$ to Planck~2018 $\rho_\Lambda=(2.240120\,\mathrm{meV})^4$ forces $L_{\mathrm{deg}}\le H_\Lambda^{-1}(\rho_\Lambda/(\rho_{\mathrm{SM}}-\rho_\Lambda))^{1/(2p)}$, maximized at $p=1$: $L_{\mathrm{deg}}\le 73.16\,\mathrm{m}$ ($a_e$) and $1.71\,\mathrm{m}$ ($a_\mu$), collapsing to $3.23\times 10^{-23}\,\mathrm{m}$ at $p=1/2$.
-\item For every positive rational Vainshtein exponent $q=a/b>1$ ($0<b<a$), $r_V^a\le r_s^b L_{\mathrm{deg}}^{a-b}$ implies $r_V\le \max(r_s,L_{\mathrm{deg}})$. At $L_{\mathrm{deg}}=73.16\,\mathrm{m}$, $r_V(\oplus)=3.62\,\mathrm{m}\ll R_\oplus$ and $r_V(\odot)=251.0\,\mathrm{m}\ll 1\,\mathrm{AU}$.
-\end{enumerate}
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}Xcccc@{}}
+\toprule
+Proper-Time Weight & Exact Finite-Plate / Published Bound & Min Scale & Min $\rho^{1/4}$ & $\rho/\rhoL$ & Verdict \\
+\midrule
+NP Sharp Step $\mathbf{1}_{[0,\Lambda^2]}$ & Lee~2020~\cite{Lee2020} 2D plate ($52\um$; $d=50\text{--}100\um$, $m=18,120$) & $4.32\text{--}4.58\meV$ & $1.03\text{--}1.09\meV$ & $0.044\text{--}0.055\times$ & Open (grav.) \\
+NP Sharp Step $\mathbf{1}_{[0,\Lambda^2]}$ & $100\um$ envelope ($\lambda=100\um, |\alpha|=0.02$; $m=120$) & $6.350\meV$ & $1.506\meV$ & $0.2044\times$ & Open (grav.) \\
+Single-PV $1 - e^{-M^2/s}$ & Lee~2020 exact ($\lambda < 38.6\um$, $|\alpha|=1$) & $5.112\meV$ & $\infty$ & $\infty$ & UV-div.\ $\rhograv$ \\
+Confluent 3-PV & 2D plate ($52\um$ / $100\um$; $\rhograv=M^4/64\pi^2$) & $8.06\text{--}12.07\meV$ & $1.61\text{--}2.41\meV$ & $0.265\text{--}1.33\times$ & Near $\mathcal{O}(1)\,\rhoL$ \\
+Smooth Exp.\ $e^{-s/\Lambda^2}$ & Adelberger~2007~\cite{Adelberger2007} $k=3$ ($|\beta_3|\le 1.3\times 10^{-4}$ at $1\mm$) & $24.48\meV$ & $6.904\meV$ & $90.24\times$ & Excluded \\
+\midrule
+\textbf{Uncanceled SM} & Proper-time QED ($a_e$ / Fan~'23 / $a_\mu$)~\cite{Fan2023,MuonG2_2023,MuonG2_2025} & $14.2 / 39.4 / 93.0\GeV$ & $3.37 / 9.36 / 22.1\GeV$ & $5.1\times 10^{48}\text{--}9.4\times 10^{51}\times$ & \textbf{Fatal} \\
+\bottomrule
+\end{tabularx}
+\caption{Case~1 bounds on graviton-sector Schwinger proper-time weights $w_{\mathrm{grav}}(s) \in [0, 1]$ from exact 2D-Fourier finite-plate E\"ot-Wash convolutions and published power-law limits, contrasted with the fatal uncanceled SM vacuum floor. Independent confirmation from HUST~\cite{Tan2020} ($\lambda < 48\um \implies M_{\mathrm{PV}} \ge 4.111\meV$) and Kapner et al.~\cite{Kapner2007} ($\lambda < 56\um \implies M_{\mathrm{PV}} \ge 3.524\meV$) yields consistent scales, while Casimir isoelectronic tests~\cite{Chen2016} constrain $|\alpha| \gg 1$ over $30\text{--}8000\nm$.}
+\label{tab:case1}
+\end{table}
+
+Table~\ref{tab:case1} and Figure~\ref{fig:case1_kl}(a) summarize the resulting Case~1 phenomenology:
+\begin{itemize}
+  \item \textbf{Honest graviton-only open window:} Because the sharp proper-time step attains $\rhograv = \rhoL$ at $\Lambda_{\mathrm{UV}} = 9.4435\meV$ ($\lambda = 20.896\um$), whereas exact finite-plate matching to Lee et al.~\cite{Lee2020} requires only $\Lambda_{\mathrm{UV}} \ge 4.323\text{--}4.580\meV$ ($\rhograv \ge 0.0439\text{--}0.0553\,\rhoL$) and the $100\um$ point requires $\Lambda_{\mathrm{UV}} \ge 6.350\meV$ ($0.2044\,\rhoL$), \emph{E\"ot-Wash leaves a genuine sub-$\rhoL$ window for pure graviton-sector depletion}. Even the non-unitary confluent 3-PV triple-ghost weight ($w_{\mathrm{3PV}}(s) = 1 - (1 + x + x^2/2)e^{-x}$, $x = M^2/s$, $\rhograv = M^4/(64\pi^2)$) sits near the $\mathcal{O}(1)\,\rhoL$ threshold ($0.265\text{--}1.332\,\rhoL$).
+  \item \textbf{Exclusion of smooth exponential proper-time depletion:} By contrast, $w_{\mathrm{exp}}(s) = e^{-s/\Lambda^2}$ generates a Plummer static potential $V(r)/V_N(r) = (1 + 4/(\Lambda^2 r^2))^{-1/2} = 1 - 2/(\Lambda^2 r^2) + \mathcal{O}(r^{-4})$, which carries a long-range $1/r^3$ power-law tail directly constrained by the published $k = 3$ bound of Adelberger et al.~\cite{Adelberger2007} ($|\beta_3| \le 1.3\times 10^{-4}$ at $r_0 = 1\mm$). Matching $2/(\Lambda^2 r_0^2) \le |\beta_3|$ enforces $\Lambda \ge 24.48\meV$ and $\rhograv^{1/4} \ge 6.904\meV$, ruling out $w_{\mathrm{exp}}$ at $90.24\,\rhoL$ even for graviton loops alone.
+  \item \textbf{Fatal obstruction to Case~1:} Because Case~1 does not modify SM loops ($w_{\mathrm{QED}} \neq w_{\mathrm{grav}}$), the total vacuum energy density $\rho_{\mathrm{tot}} = \rhoSM + \rhograv$ obeys $\rho_{\mathrm{tot}} \ge 5.140\times 10^{48}\,\rhoL$ ($a_e$) up to $9.394\times 10^{51}\,\rhoL$ ($a_\mu$), regardless of how small $\rhograv \ge 0$ is made (certified in Lean \texttt{case1\_qed\_three\_channel\_floors} and \texttt{case1\_uncanceled\_sm\_obstruction}).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_eotwash_neyman_pearson.pdf}
+\caption{\textbf{(a) Case~1 finite-plate E\"ot-Wash convolution:} Fractional torque deficit $\Delta\tau/\tau_N$ as a function of $\rhograv^{1/4}$ for exact 2D-Fourier tungsten slabs ($m=120$, $s_{\mathrm{gap}}=52\um$, $d\in\{50,100\}\um$). The Neyman--Pearson optimal sharp step $\mathbf{1}_{[0,\Lambda^2]}$ crosses the Lee~(2020) $52\um$ and $100\um$ ceilings at $1.087\meV$ ($0.055\,\rhoL$) and $1.506\meV$ ($0.204\,\rhoL$), leaving an open sub-$\rhoL$ graviton-only window (shaded green), whereas $w_{\mathrm{exp}}$ is ruled out at $6.904\meV$ ($90.24\,\rhoL$) by Adelberger et al.\ (2007) $k=3$. \textbf{(b) Case~2A K\"all\'en--Lehmann unitarity wall:} Required screening length $\Ldeg(p)$ versus IR filter exponent $p$ for QED $a_e$, Fan~'23, and $a_\mu$ floors. Unitarity ($p \le 1$) traps $\Ldeg \le 73.16\,\mathrm{m}$ ($a_e$), collapsing to $3.23\times 10^{-23}\,\mathrm{m}$ at DGP $p=1/2$; only violating K\"all\'en--Lehmann positivity ($p > 1$, fakeons) lifts $\Ldeg$ into Solar-System and interstellar scales ($736.4\AU$ at $p=2$, $40.92\pc$ at $p=3$).}
+\label{fig:case1_kl}
+\end{figure}
+
+% ============================================================================
+\section{Case 2A: Unitary Local Degravitation (\texorpdfstring{$p \le 1$}{p <= 1}) and Universal Rational Vainshtein Collapse}
+\label{sec:case2a}
+% ============================================================================
+
+To eliminate the uncanceled SM vacuum floor $\rhoSM \ge (3.3729\GeV)^4$ without modifying SM loop diagrams, gravity itself must act as a high-pass filter~\cite{ADDG2002,DHK2007}, modifying Einstein's equation to
+\begin{equation}
+  \Ffilt^{-1}(-\Box)\, G_{\mu\nu} = 8\pi G_N\, T_{\mu\nu},
+  \qquad
+  \Ffilt(k_E^2) = \frac{1}{1 + (m_g^2 / k_E^2)^p},
+  \label{eq:degrav_filter}
+\end{equation}
+where we adopt the unified filter exponent $p \equiv \alpha_{\mathrm{deg}} \equiv 1 - \alpha_{\mathrm{DHK}}$ so that $p = 1$ corresponds to Fierz--Pauli / dRGT massive gravity~\cite{dRGT2011} and $p = 1/2$ corresponds to the 5D Dvali--Gabadadze--Porrati (DGP) braneworld~\cite{DGP2000}.
+
+\subsection{K\"all\'en--Lehmann Unitarity Ceiling (\texorpdfstring{$p \le 1$}{p <= 1}) and Screening Length Collapse}
+Any unitary, Lorentz-invariant local spin-2 propagator admits a K\"all\'en--Lehmann spectral representation~\cite{Kallen1952,Lehmann1954} with non-negative spectral density $\rho(\mu^2) \ge 0$ normalized to UV GR ($\int_0^\infty d\mu^2\,\rho(\mu^2) = 1$):
+\begin{equation}
+  D(k_E^2) = \frac{\Ffilt(k_E^2)}{k_E^2} = \int_0^\infty d\mu^2\, \frac{\rho(\mu^2)}{k_E^2 + \mu^2}.
+  \label{eq:KL}
+\end{equation}
+For the filter family~\eqref{eq:degrav_filter}, evaluating the discontinuity across the timelike branch cut $k_E^2 = -\mu^2 \pm i0^+$ gives the exact spectral density
+\begin{equation}
+  \rho_p(\mu^2) = \frac{\sin(\pi p)}{\pi \mu^2}\, \frac{(m_g^2 / \mu^2)^p}{1 + 2\cos(\pi p)(m_g^2/\mu^2)^p + (m_g^2/\mu^2)^{2p}}
+  \quad (0 < p < 1),
+  \label{eq:rho_p}
+\end{equation}
+with the delta-function endpoint $\rho_1(\mu^2) = \delta(\mu^2 - m_g^2)$ at $p = 1$. In \texttt{verify/shard\_b\_lvk\_vainshtein.py} (\texttt{mpmath.dps = 50}), Stieltjes reconstruction of Eq.~\eqref{eq:KL} from Eq.~\eqref{eq:rho_p} matches $\Ffilt(k_E^2)/k_E^2$ to $\le 6\times 10^{-18}$ (and $1.5\times 10^{-51}$ at $p=1/4$) across $p \in \{1/4, 1/3, 1/2, 2/3, 3/4\}$, whereas for $p > 1$, $\sin(\pi p) < 0$ produces negative-norm ghosts together with physical-sheet acausal poles at $\arg(k_E^2) = \pm \pi/p < \pi$.
+
+\begin{theorem}[K\"all\'en--Lehmann Unitarity Ceiling $p \le 1$]
+\label{thm:kl}
+If $D(k_E^2) = \Ffilt(k_E^2)/k_E^2$ admits a positive spectral representation~\eqref{eq:KL} with non-zero spectral weight $C_M = \int_0^{M^2} d\mu^2\,\rho(\mu^2) > 0$ below some finite mass scale $M > 0$, then
+\begin{equation}
+  \frac{\Ffilt(k_E^2)}{k_E^2} \ge \frac{C_M}{k_E^2 + M^2} \quad (\forall\, k_E^2 > 0)
+  \implies \liminf_{k_E^2 \to 0^+} \frac{\Ffilt(k_E^2)}{k_E^2} \ge \frac{C_M}{M^2} > 0.
+\end{equation}
+Consequently, no unitary spin-2 propagator can vanish faster than $\Ffilt(k_E^2) \propto k_E^2$ as $k_E^2 \to 0^+$, strictly enforcing $p \le 1$.
 \end{theorem}
+
+\begin{sloppypar}
+The finite discrete-pole Stieltjes floor and its blocking of every rational super-unitary exponent $p = p_{\mathrm{num}}/p_{\mathrm{den}} > 1$ are machine-checked in Lean (\texttt{kallen\_\allowbreak lehmann\_\allowbreak ir\_\allowbreak floor}, \texttt{kallen\_\allowbreak lehmann\_\allowbreak blocks\_\allowbreak superunitary\_\allowbreak p}), alongside an explicit UV-normalized 2-pole ghost counterexample ($\rho = [-1, +2]$) achieving exact $p = 2$ IR suppression (\texttt{kallen\_\allowbreak lehmann\_\allowbreak ghost\_\allowbreak cancels\_\allowbreak ir\_\allowbreak floor}).
+\end{sloppypar}
+
+Evaluating Eq.~\eqref{eq:degrav_filter} on the cosmological background $k_E \sim H_\Lambda$ gives the effective screened cosmological energy density $\rho_{\mathrm{eff}} = \Ffilt(H_\Lambda^2)\,\rhoSM = \rhoSM / [1 + (m_g/H_\Lambda)^{2p}]$. Requiring $\rho_{\mathrm{eff}} = \rhoL$ forces the degravitation length $\Ldeg = \hbar c / m_g$ to satisfy
+\begin{equation}
+  \Ldeg \le H_\Lambda^{-1} \left(\frac{\rhoL}{\rhoSM - \rhoL}\right)^{\!1/(2p)}.
+  \label{eq:Ldeg_bound}
+\end{equation}
+\begin{sloppypar}
+Because $\rhoL / (\rhoSM - \rhoL) \ll 1$, Eq.~\eqref{eq:Ldeg_bound} is \emph{strictly increasing in $p$} and is therefore \textbf{maximized over all unitary theories at $p = 1$} (Lean \texttt{case2a\_\allowbreak unitary\_\allowbreak exponent\_\allowbreak max\_\allowbreak at\_\allowbreak one}, \texttt{case2a\_\allowbreak smaller\_\allowbreak p\_\allowbreak strictly\_\allowbreak shrinks\_\allowbreak Ldeg}). Table~\ref{tab:Ldeg} and Figure~\ref{fig:case1_kl}(b) demonstrate the resulting collapse of $\Ldeg$: even at the most conservative QED $a_e$ floor ($3.3729\GeV$), unitary local degravitation requires $\Ldeg \le 73.16\,\mathrm{m}$ at $p=1$ (and $1.71\,\mathrm{m}$ for $a_\mu$), plunging to $0.557\um$ at $p=3/4$ and $3.23\times 10^{-23}\,\mathrm{m}$ at DGP $p=1/2$.
+\end{sloppypar}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Vacuum Floor ($\rhoSM^{1/4}$) & $\Ldeg$ at $p=1$ ($H_0$ / $H_\Lambda$) & $p=3/4$ ($H_\Lambda$) & $p=1/2$ ($H_\Lambda$) & $p=1/4$ ($H_\Lambda$) \\
+\midrule
+QED $a_e$ ($3.3729\GeV$) & $60.54\,\mathrm{m}$ / $\mathbf{73.16\,\mathrm{m}}$ & $0.557\um$ & $3.23\times 10^{-23}\,\mathrm{m}$ & $6.28\times 10^{-72}\,\mathrm{m}$ \\
+QED Fan '23 ($9.355\GeV$) & $7.87\,\mathrm{m}$ / $\mathbf{9.51\,\mathrm{m}}$ & $36.7\nm$ & $5.45\times 10^{-25}\,\mathrm{m}$ & $1.79\times 10^{-75}\,\mathrm{m}$ \\
+QED $a_\mu$ ($22.0541\GeV$) & $1.42\,\mathrm{m}$ / $\mathbf{1.71\,\mathrm{m}}$ & $3.73\nm$ & $1.77\times 10^{-26}\,\mathrm{m}$ & $1.88\times 10^{-78}\,\mathrm{m}$ \\
+Electroweak ($100\GeV$) & $6.89\cm$ / $\mathbf{8.32\cm}$ & $6.61\times 10^{-11}\,\mathrm{m}$ & $4.18\times 10^{-29}\,\mathrm{m}$ & $1.05\times 10^{-83}\,\mathrm{m}$ \\
+$\Mplred$ ($2.435\times 10^{18}\GeV$) & $1.16\text{ / }1.40\times 10^{-34}\,\mathrm{m}$ & $1.33\times 10^{-54}\,\mathrm{m}$ & $1.19\times 10^{-94}\,\mathrm{m}$ & $8.50\times 10^{-215}\,\mathrm{m}$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact screening length ceiling $\Ldeg(p)$ from Eq.~\eqref{eq:Ldeg_bound} across all unitary filter exponents $p \in (0, 1]$, verified to 5 significant digits identically across Shards~A and~B (Lean sharp brackets: $\Ldeg < 73.17\,\mathrm{m}$ for $a_e$ and $\Ldeg < 1.72\,\mathrm{m}$ for $a_\mu$).}
+\label{tab:Ldeg}
+\end{table}
+
+\subsection{Probe-Matched Observational Ceilings (Zero Apples-to-Oranges Mixing)}
+Inverting Eq.~\eqref{eq:Ldeg_bound} converts any observational upper bound $m_g \le m_{g,\max}$ into an exact ceiling on the maximum SM vacuum energy that a unitary filter of exponent $p$ can screen down to $\rhoL$:
+\begin{equation}
+  \rho_{\mathrm{SM,max}} = \rhoL \left[1 + \left(\frac{m_{g,\max}}{H_\Lambda}\right)^{2p}\right].
+  \label{eq:rho_ceiling}
+\end{equation}
+Rigorous phenomenology demands strict model matching: a Yukawa or massive-graviton dispersion bound ($p = 1$) must \emph{never} be substituted directly into a $p = 1/2$ formula. We therefore derive separate probe-matched bounds for every propagation class (collected in Table~\ref{tab:probes}):
+\begin{enumerate}
+  \item \textbf{Massive spin-2 dispersion and Yukawa potential ($p = 1$):} LVK GWTC-3~\cite{GWTC3} ($m_g \le 1.27\times 10^{-23}\eV$, 90\% CL, $\lambda_g = h/(m_g c) \ge 9.763\times 10^{16}\,\mathrm{m}$, $\lambdabar_g = \hbar/(m_g c) \ge 1.554\times 10^{16}\,\mathrm{m}$) caps $\rho_{\mathrm{SM,max}}^{1/4} \le 231.5\eV$ ($4.51\times 10^{28}\times$ below QED $a_e$). LVK GWTC-4.0~(O4a)~\cite{GWTC4} ($m_g \le 1.92\times 10^{-23}\eV$, 90\% CL, $\lambdabar_g \ge 1.028\times 10^{16}\,\mathrm{m}$) caps $284.6\eV$ ($1.97\times 10^{28}\times$). Planetary ephemerides INPOP21a~\cite{INPOP21a} ($m_g \le 1.01\times 10^{-24}\eV$, 99.7\% CL; $31\times$ tighter than INPOP19a~\cite{INPOP19a} and improving on Mars perihelion $\lambda_g \gtrsim 1.2\text{--}2.2\times 10^{17}\,\mathrm{m}$~\cite{Will2018}) cap $65.27\eV$ ($7.13\times 10^{30}\times$, conservative full-Compton $\lambda_g$ convention; $26.07\eV$ under $\lambdabar_g$). Multi-messenger GW170817/GRB~170817A speed bounds~\cite{GW170817} ($-3\times 10^{-15} \le (c_{\mathrm{GW}} - c)/c \le +7\times 10^{-16}$ at $f \sim 100\,\mathrm{Hz}$) give $m_g \le 3.20\times 10^{-20}\eV$ and $11.62\keV$ ($7.09\times 10^{21}\times$).
+  \item \textbf{Lorentz-invariant $p = 1/2$ continuum (DGP resonant graviton):} Integrating over the continuum spectral density $\rho_{1/2}(\mu^2)$ in Eq.~\eqref{eq:rho_p} yields the exact closed-form GW propagation transfer function over luminosity distance $D_L$:
+  \begin{equation}
+    \mathcal{T}_{1/2}(\xi) = \int_0^\infty d\mu^2\, \rho_{1/2}(\mu^2)\, e^{-i \mu^2 D_L / (2\omega)}
+    = e^{i\xi}\,\operatorname{erfc}\!\left(e^{i\pi/4}\sqrt{\xi}\right),
+    \qquad \xi \equiv \frac{m_g^2 D_L}{2\omega},
+    \label{eq:T_half}
+  \end{equation}
+  verified numerically to machine precision in 50-digit arithmetic. Its small-$\xi$ phase shift $\delta\Psi_{\mathrm{cont}}(f) = -\sqrt{m_g^2 D_L / (\pi E)} \propto f^{-1/2}$ maps \emph{directly} onto GWTC-3 Table~VII $\alpha_{\mathrm{LIV}} = 0.5$~\cite{GWTC3} ($A_{0.5}^+ \le 0.51\times 10^{-38}\eV^{1.5} \implies m_g \le \sqrt{\pi D_{500}}\,A_{0.5}^+ = 7.993\times 10^{-23}\eV$), yielding a clean ceiling $\rho_{\mathrm{SM,max}}^{1/4} \le 1.140\eV$ ($7.65\times 10^{37}\times$ density gap; or $0.959\eV$ using exact $v_g = dE/dp$).
+  \item \textbf{Spatial-momentum LIV $p = 1/2$ ($\omega^2 = k^2 + m_g k$):} Solving for $k(\omega) = \omega - \frac{1}{2}m_g + \frac{m_g^2}{8\omega} + \mathcal{O}(m_g^3/\omega^2)$ yields the exact physical wave-packet group velocity
+  \begin{equation}
+    v_g = \frac{d\omega}{dk} = 1 + \frac{m_g^2}{8\omega^2} + \mathcal{O}\!\left(\frac{m_g^3}{\omega^3}\right),
+  \end{equation}
+  which has \emph{zero} $\mathcal{O}(m_g)$ dispersion! (Naively applying the Mirshekari--Yunes--Will~\cite{MYW2012} ansatz $v = p/E$ produces a spurious $\mathcal{O}(m_g)$ artifact that would artificially over-tighten the ceiling by $5.1\times 10^9\times$ to $4.06\meV$.) The true leading dispersive term maps onto $A_0 = -m_g^2/4 < 0$, constrained by GWTC-3 Table~VII $A_0^- \le 0.89\times 10^{-45}\eV^2$~\cite{GWTC3}, giving $m_g \le 5.967\times 10^{-23}\eV$ and ceiling $1.060\eV$ ($1.02\times 10^{38}\times$ gap).
+  \item \textbf{Vainshtein-screened DGP perihelion precession ($p = 1/2$):} Even inside the Vainshtein radius, DGP gravity induces a universal anomalous planetary perihelion precession $|\dot{\omega}_{\mathrm{DGP}}| = \frac{3c}{8 r_c}$~\cite{DGZ2003} (verified benchmark: $0.4743\,\mathrm{mas/cy}$ at $r_c = 5\Gpc$). Inner-planet Planetary Ephemeris Program (PEP) radar data by Battat, Stubbs, and Chandler~\cite{Battat2008} ($|\dot{\omega}| < 0.02\,\mathrm{arcsec/cy}$) enforce $r_c > 0.13\Gpc = 4.01\times 10^{24}\,\mathrm{m}$ ($m_g < 4.92\times 10^{-32}\eV$), capping $\rho_{\mathrm{SM,max}}^{1/4} \le 5.715\meV$ ($1.21\times 10^{47}\times$ density gap).
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Observational Probe (Exact Model Match) & Valid $p$ & $m_{g,\max}$ [eV] & Ceiling $\rho_{\mathrm{SM,max}}^{1/4}$ & Gap vs.\ $a_e$ \\
+\midrule
+LVK GWTC-3~\cite{GWTC3} (flat-$m_g$, 90\% CL) & $p = 1$ & $1.27\times 10^{-23}$ & $231.5\eV$ & $4.51\times 10^{28}\times$ \\
+LVK GWTC-4.0 O4a~\cite{GWTC4} (90\% CL) & $p = 1$ & $1.92\times 10^{-23}$ & $284.6\eV$ & $1.97\times 10^{28}\times$ \\
+INPOP21a Ephemerides~\cite{INPOP21a} (99.7\% CL) & $p = 1$ & $1.01\times 10^{-24}$ & $65.27\eV$ & $7.13\times 10^{30}\times$ \\
+GW170817 Speed ($100\,\mathrm{Hz}$)~\cite{GW170817} & $p = 1$ & $3.20\times 10^{-20}$ & $11.62\keV$ & $7.09\times 10^{21}\times$ \\
+LVK GWTC-3 Continuum ($\alpha_{\mathrm{LIV}}=0.5$)~\cite{GWTC3} & $p = 1/2$ (LI) & $7.99\times 10^{-23}$ & $1.140\eV$ & $7.65\times 10^{37}\times$ \\
+LVK GWTC-3 LIV ($v_g = d\omega/dk$, $A_0^-$)~\cite{GWTC3} & $p = 1/2$ (LIV) & $5.97\times 10^{-23}$ & $1.060\eV$ & $1.02\times 10^{38}\times$ \\
+Battat et al.\ PEP Radar DGP~\cite{Battat2008} ($r_c>0.13\Gpc$) & $p = 1/2$ (Vain.) & $4.92\times 10^{-32}$ & $5.715\meV$ & $1.21\times 10^{47}\times$ \\
+\bottomrule
+\end{tabular}
+\caption{Probe-matched observational ceilings on unitary local propagating degravitation ($p \in (0, 1]$). Zero apples-to-oranges substitutions occur across exponents. The LVK GWTC-3 ($< 232\eV$, $> 4.5\times 10^{28}\times$) and INPOP21a ($< 66\eV$, $> 7.0\times 10^{30}\times$) contradictions are axiom-free theorems in \texttt{G2\_Dual\_NoGo\_Theorem.lean}.}
+\label{tab:probes}
+\end{table}
+
+\subsection{Lorentzian Destruction of Nonlocal Proper-Time Form Factors (Models B-i and B-ii)}
+One might ask whether exponential proper-time form factors can evade the power-law filter~\eqref{eq:degrav_filter}:
+\begin{itemize}
+  \item \textbf{Model~B-i (Proper-time UV cutoff $D_{\mathrm{UV}}(p^2) = e^{-p^2/\Lambda_{\mathrm{UV}}^2}/p^2$):} Although on-shell $p^2 = 0$ retains $v_g \equiv c$ at tree level and the static potential is $V(r)/V_N(r) = \operatorname{erf}(\Lambda_{\mathrm{UV}} r / 2)$, any off-shell \emph{timelike} $s$-channel momentum ($p^2 = -s < 0$) triggers a catastrophic exponential blowup $D_{\mathrm{UV}}(-s) = -e^{+s/\Lambda_{\mathrm{UV}}^2}/s$. At $\Lambda_{\mathrm{UV}} = 9.05\meV$ ($6.35\meV$), $e^{+s/\Lambda_{\mathrm{UV}}^2}$ reaches $10^{+53.0}$ ($10^{+107.7}$) at $E = 0.1\eV$, $10^{+5,303}$ ($10^{+10,771}$) at $E = 1\eV$, and $10^{+5.30\times 10^{15}}$ at $E = 1\MeV$. Simultaneously, it delivers \emph{zero} CC screening ($1 - \Ffilt_{\mathrm{UV}}(H_0^2) = 5.66\times 10^{-62}$). True ghost-free infinite-derivative gravity (Tomboulis~\cite{Tomboulis1997}; Biswas et al.~\cite{BGKM2012}) requires even-power entire functions such as $e^{-\Box^2/\Lambda^4}$, which exit complete monotonicity ($w(s) \notin [0,1]$) and still yield zero CC screening.
+  \item \textbf{Model~B-ii (Proper-time IR cutoff $D_{\mathrm{IR}}(p^2) = (1 - e^{-p^2/\Lambda_{\mathrm{IR}}^2})/p^2$):} Entire on $\mathbb{C}$ with zero residue at $p^2 = 0$ (destroying the propagating massless graviton), it suffers the same timelike blowup and suppresses Earth's surface gravity by $10^{-8.23\times 10^8}$ at $L_{\mathrm{IR}} = 73.16\,\mathrm{m}$.
+\end{itemize}
+
+\subsection{Universal Rational Vainshtein Collapse Theorem and Adversarial Closure}
+Because Cassini Shapiro-delay tests~\cite{Bertotti2003} ($\gamma_{\mathrm{PPN}} - 1 = (2.1 \pm 2.3)\times 10^{-5}$) kill the unscreened van~Dam--Veltman--Zakharov discontinuity ($\gamma = 1/2$) by $> 2\times 10^4\sigma$, any massive/degravitating graviton must rely on nonlinear Vainshtein screening~\cite{Vainshtein1972,BabichevDeffayet2013}, whose screening radius around a source of Schwarzschild radius $r_s = 2G_N M/c^2$ scales as $r_V = (r_s \Ldeg^{q-1})^{1/q}$ for a rational strong-coupling exponent $q > 1$ (covering $\Lambda_3$ massive gravity $q = 3$, DGP $q = 2$, fractional DHK $q = 1 + 2p \in \{3/2, 5/2\}$, and $\Lambda_5$ $q = 5$).
+
+\begin{theorem}[Universal Rational Vainshtein Collapse]
+\label{thm:vainshtein}
+Let $q = a/b > 1$ be \emph{any} positive rational number ($0 < b < a$, $a, b \in \mathbb{N}$). For any non-negative $r_V, r_s, \Ldeg$ satisfying $r_V^a \le r_s^b\, \Ldeg^{a-b}$,
+\begin{equation}
+  r_V \le \max(r_s, \Ldeg).
+  \label{eq:vainshtein_collapse}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $M = \max(r_s, \Ldeg)$. Since $r_s \le M$ and $\Ldeg \le M$, monotonicity of natural powers gives $r_V^a \le r_s^b \Ldeg^{a-b} \le M^b M^{a-b} = M^a$. Because $a > b > 0$, taking $a$-th roots yields $r_V \le M$. (Machine-checked over all $0 < b < a$ in Lean \texttt{vainshtein\_universal\_geometric\_mean\_collapse}.)
+\end{proof}
+
+The physical consequence of Theorem~\ref{thm:vainshtein} is devastating (Figure~\ref{fig:vainshtein_microscope}(a)): Vainshtein screening only works when $\Ldeg \sim H_0^{-1} \gg r_s$ (e.g., $r_V(\odot, H_0^{-1}) = 123.72\pc$). Once Eq.~\eqref{eq:Ldeg_bound} collapses $\Ldeg$ to $73.16\,\mathrm{m}$ ($p=1$, QED $a_e$, $\Lambda_3 = 2.607\keV$), the geometric mean collapses \emph{inside} the source:
+\begin{align}
+  r_V(1\,\mathrm{g}) &= 2.00\nm \ll 50\um, &
+  r_V(\oplus) &= 3.62\,\mathrm{m} \ll R_\oplus = 6.371\times 10^6\,\mathrm{m}, \nonumber\\
+  r_V(\odot) &= 251.0\,\mathrm{m} < r_s(\odot) = 2{,}953\,\mathrm{m} \ll R_\odot \ll 1\AU, &
+  r_V(10^{14}\,M_\odot) &= 1.16\times 10^7\,\mathrm{m} \ll 1\Mpc.
+\end{align}
+At $p = 1/2$ ($\Ldeg = 3.23\times 10^{-23}\,\mathrm{m}$), $r_V(\odot)$ collapses to $1.45\times 10^{-14}\,\mathrm{m}$. Even the universal rational ceiling $\max(r_s(\odot), 73.16\,\mathrm{m}) = 2{,}953\,\mathrm{m}$ sits $> 7.7$ orders of magnitude below $1\AU$ ($> 8.7$ decades below $1\AU$ at $q = 3$).
+
+\paragraph{Closure of Three Adversarial Escapes.}
+Three natural attempts to rescue Vainshtein screening all fail quantitatively (\texttt{verify/shard\_b\_lvk\_vainshtein.py}):
+\begin{enumerate}
+  \item \emph{Large Galileon self-coupling $c_3 \gg 1$:} Boosting $r_V(\odot)$ from $251\,\mathrm{m}$ to $1\AU$ ($30\AU$) requires $c_3 \ge 2.12\times 10^{26}$ ($5.72\times 10^{30}$), collapsing the EFT quantum strong-coupling cutoff to $\Lambda_* = 4.37\times 10^{-6}\eV$ ($\Lambda_*^{-1} = 4.51\cm$) or $1.46\times 10^{-7}\eV$ ($\Lambda_*^{-1} = 1.35\,\mathrm{m}$), destroying perturbative predictivity on macroscopic tabletop scales.
+  \item \emph{Unscreened helicity-2 Yukawa range:} Vainshtein screening suppresses only the helicity-0 St\"uckelberg scalar $\pi$; the massive spin-2 helicity-2 exchange still cuts off exponentially beyond $\Ldeg = 73.16\,\mathrm{m}$, obliterating planetary orbits.
+  \item \emph{Cosmic-void chameleon ($m_g(\phi)$):} Even if a chameleon scalar drove $m_g \to 0$ inside the Solar System while restoring $m_g(\phi_{\mathrm{void}}) \ge \hbar c / 73.16\,\mathrm{m} = 2.70\times 10^{-9}\eV$ in cosmic voids to screen the cosmological constant, $100\,\mathrm{Hz}$ LIGO/Virgo/KAGRA gravitational waves ($hf = 4.14\times 10^{-13}\eV$) would lie \textbf{$6{,}521\times$ below the cosmic-void mass gap}, rendering all astrophysical GWs completely evanescent over $40\text{--}500\Mpc$.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_vainshtein_and_microscope.pdf}
+\caption{\textbf{(a) Universal Rational Vainshtein Collapse:} Exact screening radius $r_V(q) = r_s^{1/q}\Ldeg^{1-1/q}$ vs.\ rational exponent $q = a/b > 1$ for the Sun and Earth at the unitary maximum $\Ldeg = 73.16\,\mathrm{m}$ ($p=1, a_e$). For every $q > 1$, $r_V$ is strictly trapped below $\max(r_s, \Ldeg)$ (Lean-certified), falling $>7.7$ decades short of $1\AU$ ($r_V(\odot)=251.0\,\mathrm{m}$, $r_V(\oplus)=3.62\,\mathrm{m}$ at $\Lambda_3$ $q=3$). \textbf{(b) Case~2B von~Laue re-scoping of MICROSCOPE:} Disconnected $w=-1$ vacuum bubbles produce exact $\eta \equiv 0$ by von~Laue's virial theorem and remain unconstrained by MICROSCOPE ($|\eta| \le 6.882\times 10^{-15}$), whereas non-universal coupling of connected $q \neq 0$ matter radiative self-energies is ruled out by $2.30\times 10^5\times$ ($1s$ Lamb shift) to $2.90\times 10^{11}\times$ (nuclear Coulomb), including $1.23\times 10^9\times$ for exact non-asymptotic Angeli--Marinova Uehling vacuum polarization.}
+\label{fig:vainshtein_microscope}
+\end{figure}
+
+% ============================================================================
+\section{Case 2B: von~Laue Re-Scoping of MICROSCOPE Equivalence-Principle Bounds}
+\label{sec:case2b}
+% ============================================================================
+
+\subsection{Why Disconnected \texorpdfstring{$w = -1$}{w = -1} Vacuum Bubbles Give Exact \texorpdfstring{$\eta \equiv 0$}{eta = 0}}
+\begin{sloppypar}
+A frequent heuristic in the cosmological constant literature argues that Weak Equivalence Principle (WEP) tests---specifically the MICROSCOPE mission's final measurement $\eta(\mathrm{Ti},\mathrm{Pt}) = [-1.5 \pm 2.3_{\mathrm{stat}} \pm 1.5_{\mathrm{syst}}]\times 10^{-15}$~\cite{MICROSCOPE2022}, corresponding to a conservative two-sided 95\% CI envelope $|\eta| \le 6.882\times 10^{-15}$ (folded-Gaussian 95\% CL $6.094\times 10^{-15}$)---directly rule out decoupling vacuum energy from gravity ($G_{\mathrm{vac}} \neq G_N$) because virtual electron-positron loops gravitate inside nuclei via the Uehling potential~\cite{Uehling1935}.
+\end{sloppypar}
+
+This conflation is physically incorrect by \textbf{von~Laue's virial theorem}~\cite{vonLaue1911}: for any static, localized, self-bound equilibrium system (an atom or nucleus), energy-momentum conservation $\partial_j T^{ij} = 0$ implies vanishing integrated spatial stress,
+\begin{equation}
+  \int d^3x\, T_{ij}(\mathbf{x}) = 0 \implies \int d^3x\, T^\mu{}_\mu = -\int d^3x\, T_{00} = -M_{\mathrm{atom}} \quad (w = 0).
+  \label{eq:vonlaue}
+\end{equation}
+Consequently, every radiative contribution to an atomic or nuclear mass---nuclear Uehling vacuum polarization at momentum transfer $q \sim 30\MeV$, atomic $1s$ Lamb shifts, nucleon QED isospin self-energy, and QCD binding energy---arises from \emph{connected} $q \neq 0$ diagrams carrying dust equation of state ($w = 0$). By contrast, disconnected vacuum bubbles carry Lorentz-invariant stress-energy $T_{\mu\nu}^{\mathrm{vac}} = -\rho_{\mathrm{vac}} g_{\mu\nu}$ ($w = -1$), which is pure trace: $T_{\mu\nu}^{\mathrm{vac}} - \frac{1}{4} T^{\mathrm{vac}} g_{\mu\nu} \equiv 0$.
+
+Therefore, any gravitational theory that couples exclusively to the trace-free stress-energy tensor---such as trace-free / unimodular Einstein gravity~\cite{Unruh1989},
+\begin{equation}
+  R_{\mu\nu} - \frac{1}{4} R g_{\mu\nu} = 8\pi G_N \left(T_{\mu\nu} - \frac{1}{4} T g_{\mu\nu}\right),
+\end{equation}
+or Kaloper--Padilla vacuum-energy sequestering~\cite{KP2014a,KP2014b,KPSZ2016}---decouples disconnected $w = -1$ vacuum bubbles identically ($G_{\mathrm{vac}} \equiv 0$) while yielding $\int d^3x\,(T_{00} - \frac{1}{4} T g_{00}) = \frac{3}{4} M_{\mathrm{atom}}$ universally for every equilibrium bound state, producing \textbf{exact $\eta \equiv 0$}.
+
+\subsection{Sharp MICROSCOPE Bounds on Connected \texorpdfstring{$q \neq 0$}{q != 0} Matter Radiative Self-Energies}
+What MICROSCOPE \emph{does} rigorously rule out is any mechanism that assigns a non-universal gravitational coupling $G_{\mathrm{rad,matter}} = G_N(1 + \delta G_X / G_N)$ to \emph{connected $q \neq 0$ radiative self-energies} inside matter (such as composition-dependent dilaton couplings or naive prescriptions that drop loop diagrams inside matter). If energy channel $X$ contributes fractional rest-mass shift $f_X = \Delta M_X / M$, the resulting E\"otv\"os parameter between MICROSCOPE's flight alloys PtRh10 (90\% $^{195}\mathrm{Pt}$, 10\% $^{103}\mathrm{Rh}$ by mass) and Ti6Al4V (90\% $^{48}\mathrm{Ti}$, 6\% $^{27}\mathrm{Al}$, 4\% $^{51}\mathrm{V}$) is $\eta = (\delta G_X / G_N)\,\Delta f_X$.
+
+To avoid asymptotic approximations for the nuclear Uehling shift~\cite{Uehling1935}, we evaluate the exact non-asymptotic finite-nucleus Uehling integral over the uniform-sphere charge form factor anchored to experimental root-mean-square charge radii $R_{\mathrm{rms}}$ from Angeli and Marinova~\cite{AngeliMarinova2013} ($^{48}\mathrm{Ti}$: $3.5921\,\mathrm{fm}$, $^{195}\mathrm{Pt}$: $5.4270\,\mathrm{fm}$, $^{27}\mathrm{Al}$: $3.0610\,\mathrm{fm}$, $^{51}\mathrm{V}$: $3.6002\,\mathrm{fm}$, $^{103}\mathrm{Rh}$: $4.4945\,\mathrm{fm}$), alongside nucleon QED self-energy (Gasser--Leutwyler $+0.76\MeV$~\cite{GasserLeutwyler1982}), atomic $2\times 1s$ K-shell Lamb shifts (Johnson--Soff~\cite{JohnsonSoff1985}), nuclear Coulomb energy, and QCD binding energy $B/M$. The verified results (Table~\ref{tab:microscope} and Figure~\ref{fig:vainshtein_microscope}(b)) exclude $\mathcal{O}(1)$ decoupling of connected radiative self-energies by $2.30\times 10^5\times$ to $2.90\times 10^{11}\times$, constraining $|\delta G_{\mathrm{Ueh}}/G_N| \le 8.11\times 10^{-10}$ (Lean integer bracket \texttt{case2b\_microscope\_wep\_obstruction}: $|\delta G_{\mathrm{Ueh}}/G_N| < 10^{-9}$).
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Energy Channel & $f_X(^{48}\mathrm{Ti})$ & $f_X(^{195}\mathrm{Pt})$ & $\Delta f_X$ (PtRh10$-$Ti6Al4V) & $\mathcal{O}(1)$ Viol. & $\max|\delta G_X/G_N|$ \\
+\midrule
+Disconnected $w=-1$ Vacuum Bubbles & --- & --- & $\eta \equiv 0$ (von~Laue~\cite{vonLaue1911}) & \textbf{Unconstrained} & Unconstrained \\
+\midrule
+QED Uehling ($R = 1.2 A^{1/3}\,\mathrm{fm}$) & $1.083\times 10^{-5}$ & $1.873\times 10^{-5}$ & $+7.728\times 10^{-6}$ & $1.12\times 10^9\times$ & $\le 8.91\times 10^{-10}$ \\
+QED Uehling (exact AM2013~\cite{AngeliMarinova2013}) & $1.007\times 10^{-5}$ & $1.878\times 10^{-5}$ & $+8.484\times 10^{-6}$ & $\mathbf{1.23\times 10^9\times}$ & $\le \mathbf{8.11\times 10^{-10}}$ \\
+Nucleon QED Self-Energy~\cite{GasserLeutwyler1982} & $3.744\times 10^{-4}$ & $3.264\times 10^{-4}$ & $-4.579\times 10^{-5}$ & $\mathbf{6.65\times 10^9\times}$ & $\le \mathbf{1.50\times 10^{-10}}$ \\
+Atomic $1s$ Lamb Shift~\cite{JohnsonSoff1985} & $1.077\times 10^{-10}$ & $1.811\times 10^{-9}$ & $+1.586\times 10^{-9}$ & $\mathbf{2.30\times 10^5\times}$ & $\le \mathbf{4.34\times 10^{-6}}$ \\
+Nuclear Electrostatic (Coulomb) & $2.049\times 10^{-3}$ & $4.106\times 10^{-3}$ & $+1.996\times 10^{-3}$ & $\mathbf{2.90\times 10^{11}\times}$ & $\le 3.45\times 10^{-12}$ \\
+Strong Nuclear Binding ($B/M$) & $9.375\times 10^{-3}$ & $8.506\times 10^{-3}$ & $-7.722\times 10^{-4}$ & $\mathbf{1.12\times 10^{11}\times}$ & $\le 8.91\times 10^{-12}$ \\
+\bottomrule
+\end{tabular}
+\caption{Case~2B MICROSCOPE flight-alloy bounds (PtRh10 vs.\ Ti6Al4V, $|\eta| \le 6.882\times 10^{-15}$ conservative two-sided 95\% CI~\cite{MICROSCOPE2022}; folded-Gaussian 95\% CL gives $1.39\times 10^9\times$ for exact Angeli--Marinova Uehling), explicitly separating unconstrained disconnected $w=-1$ vacuum bubbles from rigorously excluded connected $q \neq 0$ matter radiative self-energies.}
+\label{tab:microscope}
+\end{table}
+
+% ============================================================================
+\section{Exact Four-Class Taxonomy of Surviving Loopholes}
+\label{sec:loopholes}
+% ============================================================================
+
+Every hypothesis that enters our dual no-go is load-bearing. Relaxing each assumption in turn isolates the \textbf{exact four mechanism classes} that escape all Case~1 and Case~2A/2B obstructions:
+
+\begin{enumerate}
+  \item \textbf{Loophole Class~1 — Strictly Global $k = 0$ Non-Propagating Sequestering:}
+  Modifying only the zero-mode ($k = 0$) cosmological coupling leaves every local $k > 0$ graviton propagator identical to GR (verified algebraically in Lean \texttt{surviving\_window\_global\_sequestering\_witness}). Two sub-cases must be distinguished sharply:
+  \begin{itemize}
+    \item \emph{Kaloper--Padilla vacuum-energy sequestering:} The original global formulation~\cite{KP2014a,KP2014b} cancels all radiative vacuum energy via global spacetime-volume constraints, requiring a finite spacetime four-volume (Big Crunch). Eternal de~Sitter expansion is accommodated in the manifestly local four-form formulation of Kaloper, Padilla, Stefanyszyn, and Zahariade~\cite{KPSZ2016}.
+    \item \emph{Unimodular gravity ($\sqrt{-g}=1$)~\cite{Unruh1989}:} Although unimodular gravity gives $G_{\mathrm{vac}} \equiv 0$ and $\eta \equiv 0$ by von~Laue's theorem, it converts the cosmological constant into an undetermined integration constant $\Lambda_0$ without fixing its value---retaining the exact same 1-in-$10^{49}$ fine-tuning~\cite{Weinberg1989}.
+  \end{itemize}
+
+  \item \textbf{Loophole Class~2 — Super-Unitary $p \ge 2$ Lee--Wick and Fakeon Gravity:}
+  Violating K\"all\'en--Lehmann spectral positivity ($\rho(\mu^2) \ge 0$) breaks Theorem~\ref{thm:kl} and unlocks $p \ge 2$ IR filters (mirroring our Lean 2-pole ghost witness \texttt{kallen\_lehmann\_ghost\_cancels\_ir\_floor}). In Lee--Wick models~\cite{LeeWick1969} and Anselmi's fakeon prescription~\cite{AnselmiPiva2017,Anselmi2017,Anselmi2018,AnselmiPiva2018}, classical microcausality at scale $\Ldeg$ is traded for ghost-free $S$-matrix unitarity. Evaluating Eq.~\eqref{eq:Ldeg_bound} at $p = 2$ and $p = 3$ lifts the required screening length for QED $a_e$ out of the sub-$100\,\mathrm{m}$ collapse zone directly into outer Solar-System and interstellar scales:
+  \begin{equation}
+    \Ldeg(p = 2, a_e) = \mathbf{736.4\AU} = 1.102\times 10^{14}\,\mathrm{m},
+    \qquad
+    \Ldeg(p = 3, a_e) = \mathbf{40.92\pc} = 1.263\times 10^{18}\,\mathrm{m},
+  \end{equation}
+  where static corrections begin at $\mathcal{O}((r/\Ldeg)^4)$ rather than Yukawa $\mathcal{O}((r/\Ldeg)^2)$, making $p = 2$ fakeon gravity one of the sharpest remaining falsifiable targets for outer-Solar-System ephemerides and pulsar/GW phase precision.
+
+  \item \textbf{Loophole Class~3 — Time-Dependent Scalar Self-Tuning and Discrete Flux Landscapes:}
+  Breaking static-vacuum assumptions via a linearly rolling scalar $\phi(t) = c\,t$ enables Horndeski self-tuning (the ``Fab Four'' of Charmousis, Copeland, Padilla, and Saffin~\cite{FabFour2012}), although GW170817 ($c_{\mathrm{GW}} = c$)~\cite{GW170817} killed minimal John and Paul couplings, restricting survivors to non-minimal luminal subclasses. Separately, Bousso--Polchinski discrete four-form flux landscapes~\cite{BoussoPolchinski2000,Polchinski2006} relax $\rhoL$ dynamically/anthropically while preserving exact GR at all $k > 0$.
+
+  \item \textbf{Loophole Class~4 — Multi-Particle Fock-Space CKN Outside Single-Particle Proper-Time Weights:}
+  Entangled or holographic state-counting realizations of the CKN bound (Banks and Draper~\cite{BanksDraper2020}; Blinov and Draper~\cite{BlinovDraper2021}; Bramante and Gould~\cite{BramanteGould2020a,BramanteGould2020b}) operate on multi-particle Hilbert-space density of states rather than single-particle Schwinger proper-time weights $w(s) \in [0, 1]$. Importantly, we verify a sharp physical obstruction against naive ``material matter restoration''~\cite{BramanteGould2020a}: Earth's mean mass density $\rho_\oplus = 5{,}513.4\,\mathrm{kg\,m^{-3}}$ corresponds to $\rho_\oplus^{1/4} = \mathbf{69.82\keV}$, which lies $\mathbf{5.45\times 10^{18}\times}$ below $(3.3729\GeV)^4$, so restoring $\rhoSM$ locally inside terrestrial matter would immediately disrupt planetary hydrostatic equilibrium.
+\end{enumerate}
+
+Table~\ref{tab:multiscale} compiles the unified multi-scale synthesis across all seven physical distance bands from $10^{-19}\,\mathrm{m}$ to $H_0^{-1}$.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Scale Band & Dominant Probe & Verified Bound & Rigorously Ruled Out & Surviving Boundary \\
+\midrule
+$10^{-19}\text{--}10^{-18}\,\mathrm{m}$ & QED $a_e, a_\mu$~\cite{Fan2023,MuonG2_2023,MuonG2_2025} & $\rhoSM^{1/4}\ge 3.373\text{--}22.05\GeV$ & Universal CKN $w_{\mathrm{QED}}=w_{\mathrm{grav}}$ ($5.14\times 10^{48}\text{--}9.39\times 10^{51}\times$) & Fock-space CKN~\cite{BanksDraper2020,BlinovDraper2021} (Earth $69.8\keV$ kills material restoration) \\
+$30\nm\text{--}8\um$ & Casimir~\cite{Chen2016} & $|\alpha|$ tightened $10^3\times$ & Strong sub-micron fifth forces & $\mathcal{O}(1)$ form factors $< 38.6\um$ \\
+$38.6\um\text{--}1\mm$ & E\"ot-Wash~\cite{Lee2020,Adelberger2007}; HUST~\cite{Tan2020} & Finite-plate $52\um$; $|\beta_3|\le 1.3\times 10^{-4}$ & $w_{\mathrm{exp}}$ ($90.24\times$); sharp step $\Lambda < 4.32\text{--}6.35\meV$ & Even-power IDG $e^{-\Box^2/\Lambda^4}$~\cite{BGKM2012} (zero CC screening) \\
+$6.4\text{--}7.1\times 10^6\,\mathrm{m}$ & Earth \& MICROSCOPE~\cite{MICROSCOPE2022} & $|\eta(\mathrm{Ti},\mathrm{Pt})|\le 6.882\times 10^{-15}$ & Connected $G_{\mathrm{rad,matter}}\neq G_{\mathrm{bare}}$ ($2.3\times 10^5\text{--}2.9\times 10^{11}\times$); $r_V(\oplus)\le 3.62\,\mathrm{m}$; Model~B-ii & Disconnected $w=-1$ vacuum decoupling ($\eta\equiv 0$, von~Laue) \\
+$1\text{--}30\AU$ & Cassini~\cite{Bertotti2003}, Battat~\cite{Battat2008}, INPOP21a~\cite{INPOP21a} & $|\gamma-1|\le 2.3\times 10^{-5}$; $r_c>0.13\Gpc$; $m_g\le 1.01\times 10^{-24}\eV$ & Unscreened vDVZ; $p=1$ above $65.3\eV$ ($7.1\times 10^{30}\times$); DGP above $5.72\meV$ ($1.2\times 10^{47}\times$); $r_V(\odot)\le 251\,\mathrm{m}$ & Super-unitary $p\ge 2$ fakeons~\cite{Anselmi2018} ($736.4\AU$ at $p=2$, $40.9\pc$ at $p=3$) \\
+$40\text{--}500\Mpc$ & LVK GWTC-3~\cite{GWTC3}, GWTC-4.0~\cite{GWTC4}, GW170817~\cite{GW170817} & $m_g\le 1.27\text{ / }1.92\times 10^{-23}\eV$; Table~VII $|A_\alpha|$; $|c_{\mathrm{GW}}/c-1|\le 3\times 10^{-15}$ & All unitary local $p\in(0,1]$ in voids above $231.5\eV$ ($p=1$) / $1.06\text{--}1.14\eV$ ($p=1/2$); Models~B-i/ii blowups & Non-propagating $k=0$ sequestering; discrete flux landscape; $p\ge 2$ fakeons \\
+$H_0^{-1}\approx 4.4\Gpc$ & Planck~2018~\cite{Planck2018} & $\rhoL^{1/4}=2.240120\meV$ & Unitary local $G_{\mathrm{eff}}(k^2)$ degravitation of SM vacuum energy & Global $k=0$ Kaloper--Padilla sequestering~\cite{KP2014a,KPSZ2016} \\
+\bottomrule
+\end{tabularx}
+\caption{Unified 44-decade multi-scale exclusion and surviving-boundary map.}
+\label{tab:multiscale}
+\end{table}
+
+% ============================================================================
+\section{Machine-Checked Lean 4.36.0 Verification, Trust Boundary, and Methodology Disclosure}
+\label{sec:lean}
+% ============================================================================
+
+\subsection{Formal Architecture and Explicit Trust Boundary}
+\begin{sloppypar}
+To eliminate algebraic, unit-conversion, and sign-chaining errors across 52 orders of magnitude, all discrete structural theorems and integer-bracketed physical contradictions are formalized in a standalone, zero-Mathlib \textbf{Lean~4.36.0} proof archive, \texttt{G2\_Dual\_NoGo\_Theorem.lean} (1,345 lines, SHA-256 \texttt{1de0690a7be69fd1\allowbreak ea260863562166a0\allowbreak 96498e87ad2453dd\allowbreak d6ff1db782d58d94}). Direct compilation via \texttt{lean G2\_Dual\_NoGo\_Theorem.lean} exits with code~0, 0 warnings, 0 \texttt{sorry}, 0 \texttt{admit}, 0 custom \texttt{axiom}, 0 \texttt{native\_decide}, and strictly standard Lean axioms across all 21 main theorems (3 completely axiom-free \texttt{[]}, 10 using only \texttt{[propext, Quot.sound]}, and 8 using \texttt{[propext, Classical.choice, Quot.sound]}), culminating in the unified single-input synthesis theorem \texttt{g2\_dual\_nogo\_master} (full theorem ledger in Appendix~\ref{app:lean}).
+\end{sloppypar}
+
+\paragraph{Explicit Trust Boundary.}
+Formal verification is only as honest as its declared boundary between kernel-checked logic and external numerical/physical modeling:
+\begin{itemize}
+  \item \emph{Kernel-checked inside Lean~4.36.0:} Finite discrete (\texttt{Fin n -> Int}) Neyman--Pearson sharp-cutoff optimality, box-feasible strict swap uniqueness, and ghost counterexample; finite discrete-pole K\"all\'en--Lehmann Stieltjes floor blocking all rational $p > 1$ plus UV-normalized $p=2$ ghost counterexample; exact integer-bracketed 4th-power density ratios ($5.1395\times 10^{48}$, $3.041\times 10^{50}$, $9.3944\times 10^{51}$) chained directly into Case~1; unitary exponent maximization at $p=1$; axiom-free LVK GWTC-3 and INPOP21a contradictions; sharp meter/cm screening-length collapse ($\Ldeg < 73.17\,\mathrm{m}$ for $a_e$, $< 1.72\,\mathrm{m}$ for $a_\mu$); Universal Rational Vainshtein Collapse for all $q = a/b > 1$; MICROSCOPE connected-$q\neq 0$ Uehling bracket ($|\delta G_{\mathrm{Ueh}}/G_N| < 10^{-9}$); and algebraic consistency checks for Case~1 E\"ot-Wash open window and piecewise $k=0$ sequestering.
+  \item \emph{Verified independently in Python (\texttt{verify/}):} Continuous 2D-Fourier finite-plate slab integrations, 2,500-bin HiGHS linear programming, continuous branch-cut Stieltjes reconstructions at 50-digit precision (\texttt{mpmath}), exact non-asymptotic Angeli--Marinova Uehling quadratures, and astrophysical GW/ephemeris likelihood mappings (14/14 Shard~A controls + 6/6 Shard~B control suites; Appendix~\ref{app:numerics}).
+\end{itemize}
+
+\subsection{Methodology and AI-Assistance Disclosure}
+In accordance with transparent scientific reporting standards, the derivation, numerical verification, adversarial red-teaming, and Lean~4.36.0 formalization of this work were conducted using an AI-assisted multi-agent research workflow (the Alp\"oge~B.6 Epistemic Swarm Protocol) under human authorship and oversight. Independent exploratory shards (\texttt{G2-A}, \texttt{G2-B}, \texttt{G2-C}) were subjected to an adversarial blind-critic audit (\texttt{audit/CRITIC\_G2\_SIGNOFF.md}) that identified and forced remediation of one critical conceptual error (the von~Laue re-scoping of MICROSCOPE Case~2B) and ten substantive technical defects (including retracting Model~B-i due to timelike blowup, replacing pointwise E\"ot-Wash proxies with exact 2D-Fourier finite-plate convolution, removing an unphysical MYW $v=p/E$ artifact in LIV $p=1/2$, generalizing Vainshtein collapse to all positive rationals, and enforcing box feasibility in Lean) before achieving certified sign-off (\texttt{0 residual P0 / 0 residual P1}). All numerical scripts, JSON receipts, live-verified bibliography audits (\texttt{audit/CITATION\_AUDIT.md}), and the zero-Mathlib Lean~4.36.0 proof file are publicly archived for independent one-command verification.
+
+% ============================================================================
+\section{Conclusions and Experimental / Theoretical Outlook}
+\label{sec:conclusions}
+% ============================================================================
+
+Combining precision QED ($a_e, a_\mu$) with exact finite-plate short-range gravity, K\"all\'en--Lehmann unitarity, probe-matched gravitational-wave and planetary-ephemeris constraints, Universal Rational Vainshtein Collapse, and von~Laue's virial theorem closes every unitary, local, single-particle realization of split-sector holographic vacuum-energy depletion ($w_{\mathrm{grav}} \neq w_{\mathrm{QED}}$) across 44 decades of length scale:
+\begin{enumerate}
+  \item Pure graviton-sector proper-time depletion (Case~1) enjoys an honest sub-$\rhoL$ window in E\"ot-Wash finite-plate torsion balances ($0.044\text{--}0.204\,\rhoL$ for Neyman--Pearson optimal sharp steps, while smooth exponential $w_{\mathrm{exp}}$ is ruled out at $90.24\,\rhoL$ by Adelberger~2007 $k=3$), yet fails fatally as a cosmological-constant solution strictly due to uncanceled SM loops ($\ge 5.140\times 10^{48}\,\rhoL$).
+  \item Unitary local infrared degravitation (Case~2A) is strictly bounded to $p \le 1$ by K\"all\'en--Lehmann positivity, forcing $\Ldeg \le 73.16\,\mathrm{m}$ ($a_e$) and colliding with probe-matched LVK GWTC-3/GWTC-4.0, INPOP21a, and PEP radar DGP bounds by 28--47 orders of magnitude in $\rho_{\mathrm{vac}}$. Nonlinear Vainshtein screening collapses unconditionally to $r_V \le \max(r_s, \Ldeg)$ for every positive rational $q = a/b > 1$ ($r_V(\oplus)=3.62\,\mathrm{m}$, $r_V(\odot)=251.0\,\mathrm{m}$), and large-$c_3$, helicity-2, void-chameleon, and nonlocal proper-time escapes fail decisively.
+  \item By von~Laue's virial theorem, MICROSCOPE WEP measurements do not constrain disconnected $w = -1$ vacuum-bubble decoupling ($\eta \equiv 0$), but exclude non-universal coupling of connected $q \neq 0$ matter radiative self-energies by $2.30\times 10^5\times$ to $2.90\times 10^{11}\times$.
+\end{enumerate}
+
+For future theoretical and experimental work, our exact four-class loophole classification sharpens the search space dramatically. Rather than tuning unitary local IR filters or invoking Vainshtein screening around $\Ldeg \ll 1\AU$, viable approaches to the radiative cosmological constant problem must target (i) manifestly local four-form $k=0$ sequestering~\cite{KPSZ2016}, (ii) super-unitary $p \ge 2$ fakeon/Lee--Wick gravity~\cite{Anselmi2018,AnselmiPiva2018}—whose $p = 2$ screening scale $\Ldeg = 736.4\AU$ presents a concrete, falsifiable signature for next-generation outer-Solar-System ephemerides and gravitational-wave phase-coherence catalogs—(iii) luminal time-dependent self-tuning or discrete flux landscapes~\cite{FabFour2012,BoussoPolchinski2000}, or (iv) genuinely multi-particle Fock-space holographic state counting~\cite{BanksDraper2020,BlinovDraper2021}.
+
+% ============================================================================
+\appendix
+\section{Complete Numerical Verification Suite and Control Ledger}
+\label{app:numerics}
+% ============================================================================
+
+Every quantitative result in Sections~\ref{sec:intro}--\ref{sec:loopholes} is reproduced deterministically by two standalone verification scripts archived under \texttt{verify/}. Tables~\ref{tab:controls_a} and~\ref{tab:controls_b} record the full 14/14 Shard~A and 6/6 Shard~B numerical control checks (exact values from \texttt{verify/shard\_a\_results.json} and \texttt{verify/shard\_b\_results.json}).
 
 \begin{table}[ht]
 \centering
 \footnotesize
-\begin{tabular}{@{}lcccc@{}}
+\begin{tabular}{@{}clcc@{}}
 \toprule
-Observational Probe (Exact Model Match) & Valid $p$ & $m_{g,\max}$ [eV] & Ceiling $\rho_{\mathrm{SM,max}}^{1/4}$ & Gap vs.\ QED $a_e$ \\
+\# & Shard~A Control (\texttt{shard\_a\_eotwash\_degrav.py}, \texttt{MP\_DPS = 25}) & Measured Error / Metric & Status \\
 \midrule
-LVK GWTC-3~\cite{GWTC3} (90\% CL) & $p=1$ & $1.27\times 10^{-23}$ & $231.5\,\mathrm{eV}$ & $4.51\times 10^{28}\times$ \\
-LVK GWTC-4.0 O4a~\cite{GWTC4} (90\% CL) & $p=1$ & $1.92\times 10^{-23}$ & $284.6\,\mathrm{eV}$ & $1.97\times 10^{28}\times$ \\
-INPOP21a~\cite{INPOP21a} (99.7\% CL) & $p=1$ & $1.01\times 10^{-24}$ & $65.27\,\mathrm{eV}$ & $7.14\times 10^{30}\times$ \\
-LVK GWTC-3 Continuum ($\alpha_{\mathrm{LIV}}=0.5$) & $p=1/2$ (LI) & $7.99\times 10^{-23}$ & $1.140\,\mathrm{eV}$ & $7.67\times 10^{37}\times$ \\
-LVK GWTC-3 LIV ($v_g=d\omega/dk$, $A_0^-$) & $p=1/2$ (LIV) & $5.97\times 10^{-23}$ & $1.060\,\mathrm{eV}$ & $1.02\times 10^{38}\times$ \\
-Battat et al.~\cite{Battat2008} PEP Radar DGP & $p=1/2$ (Vain.) & $4.92\times 10^{-32}$ & $5.715\,\mathrm{meV}$ & $1.21\times 10^{47}\times$ \\
+1 & Point-mass potential kernel normalization $\int_0^\infty K_V(r,s)\,ds = 1$ & $0.0$ & PASS \\
+2 & Point-mass force kernel normalization $\int_0^\infty K_F(r,s)\,ds = 1$ & $0.0$ & PASS \\
+3 & Direct 3D Fourier vs.\ exact Plummer potential for $w_{\mathrm{exp}}$ & $2.560\times 10^{-16}$ & PASS \\
+4 & Proper-time kernel $K_V$ vs.\ exact Plummer potential ($w_{\mathrm{exp}}$) & $0.0$ & PASS \\
+5 & Proper-time kernel $K_F$ vs.\ exact Plummer force ($w_{\mathrm{exp}}$) & $1.719\times 10^{-26}$ & PASS \\
+6 & Single-PV $w_{\mathrm{PV}}(s)=1-e^{-M^2/s}$ vs.\ Yukawa $\alpha=-1$ potential & $2.015\times 10^{-26}$ & PASS \\
+7 & Single-PV $w_{\mathrm{PV}}(s)=1-e^{-M^2/s}$ vs.\ Yukawa $\alpha=-1$ force & $1.642\times 10^{-26}$ & PASS \\
+8 & Confluent 3-PV potential vs.\ closed form & $3.011\times 10^{-26}$ & PASS \\
+9 & Confluent 3-PV force vs.\ closed form & $1.610\times 10^{-26}$ & PASS \\
+10 & Confluent 3-PV proper-time density $\rhograv = M^4/(64\pi^2)$ & $0.0$ & PASS \\
+11 & Sharp UV proper-time cutoff potential vs.\ $\operatorname{erf}(\Lambda r/2)$ & $7.569\times 10^{-26}$ & PASS \\
+12 & Sharp UV proper-time cutoff force vs.\ closed form & $7.079\times 10^{-26}$ & PASS \\
+13 & Sharp IR proper-time cutoff $W(k)$ identity & $5.091\times 10^{-26}$ & PASS \\
+14 & Sharp 3D momentum cutoff $V(r)/V_N(r)=\frac{2}{\pi}\operatorname{Si}(\Lambda r)$ (Gibbs $1.317$) & $0.0$ & PASS \\
+\midrule
+A1 & 2D-Fourier finite-plate normalization (5 configs) & $2.22\times 10^{-16}\text{--}8.22\times 10^{-15}$ & PASS \\
+A2 & 2D-Fourier plate single-PV smoking gun vs.\ Eq.~\eqref{eq:dtau_yuk} (5 configs) & $0.0\text{--}1.06\times 10^{-15}$ & PASS \\
+A3 & 2,500-bin HiGHS LP vs.\ analytical NP sharp step ($52\um$ / $100\um$) & $1.196\times 10^{-5}$ / $4.242\times 10^{-6}$ & PASS \\
+A4 & K\"all\'en--Lehmann sum rule $\int \rho_p(\mu^2)\,d\mu^2 = 1$ ($p=1/2, 3/4$) & $1.19\times 10^{-16}$ / $0.0$ & PASS \\
 \bottomrule
 \end{tabular}
-\caption{Probe-matched observational ceilings on unitary local degravitation (zero apples-to-oranges substitution across exponents). Adversarial large-$c_3$ ($c_3\ge 5.72\times 10^{30}\implies \Lambda_*^{-1}=1.35\,\mathrm{m}$), helicity-2 Yukawa range, and cosmic-void chameleon ($100\,\mathrm{Hz}$ GWs $6{,}521\times$ below the mass gap) escapes are closed. Nonlocal proper-time cutoffs $e^{-p^2/\Lambda^2}/p^2$ and $(1-e^{-p^2/\Lambda^2})/p^2$ suffer $\ge 10^{+5303}$ timelike blowup at $1\,\mathrm{eV}$.}
+\caption{Complete Shard~A numerical control suite (\texttt{max\_rel\_err} $= 2.560\times 10^{-16}$).}
+\label{tab:controls_a}
 \end{table}
 
-\section{Case 2B: von~Laue Re-Scoping of MICROSCOPE WEP Bounds}
-Because $\int d^3x\,T_{ij}=0$ for self-bound equilibrium atoms and nuclei, all bound-state radiative energies carry $w=0$, whereas disconnected vacuum bubbles carry $w=-1$. Trace-free/unimodular GR and Kaloper--Padilla sequestering decouple $w=-1$ identically ($\eta\equiv 0$), leaving disconnected vacuum bubbles untouched by MICROSCOPE~\cite{MICROSCOPE2022} ($|\eta(\mathrm{Ti,Pt})|\le 6.882\times 10^{-15}$, 95\% CI). Conversely, MICROSCOPE rigorously bounds non-universal gravitational coupling of connected $q\neq 0$ matter radiative self-energies ($G_{\mathrm{rad,matter}}\neq G_{\mathrm{bare}}$): exact non-asymptotic Angeli--Marinova Uehling vacuum polarization ($\Delta f=+8.484\times 10^{-6}$, $1.23\times 10^9\times$, $|\delta G_{\mathrm{Ueh}}/G_N|\le 8.11\times 10^{-10}$), nucleon QED ($6.65\times 10^9\times$), $1s$ Lamb shift ($2.30\times 10^5\times$), and QCD nuclear binding ($1.12\times 10^{11}\times$).
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}cXc@{}}
+\toprule
+Suite & Shard~B Control (\texttt{shard\_b\_lvk\_vainshtein.py}, \texttt{mpmath.dps = 50}) & Verified Benchmark / Error \\
+\midrule
+C1 & Planck~2018 cosmology anchor ($\rhoL^{1/4} = 2.240120\meV$, $R_H = 4.448\Gpc$) & rel.\ diff.\ $5.8\times 10^{-8}$ (PASS) \\
+C2 & Pure GR limit ($m_g \to 0$: $v_g/c = 1$, $\Ffilt = 1$, $|\mathcal{T}_{1/2}(10^{-30})| = 1$) & exact / $< 10^{-15}$ (PASS) \\
+C3 & Full vs.\ reduced graviton Compton wavelength ($\lambda_g / \lambdabar_g = 2\pi$) & rel.\ err.\ $0.0$ (PASS) \\
+C4 & DGP textbook benchmarks ($r_V(\odot,H_0^{-1})=123.72\pc$, $\Lambda_3^{-1}=1{,}151.4\,\mathrm{km}$, $\dot{\omega}=0.4743\,\mathrm{mas/cy}$) & exact match (PASS) \\
+C5 & K\"all\'en--Lehmann Stieltjes reconstruction ($p \in \{1/4, 1/3, 1/2, 2/3, 3/4\}$) & $\le 6\times 10^{-18}$ ($1.5\times 10^{-51}$ at $p=\frac{1}{4}$) \\
+C6 & Closed-form continuum GW transfer $\mathcal{T}_{1/2}(\xi) = e^{i\xi}\operatorname{erfc}(e^{i\pi/4}\sqrt{\xi})$ & rel.\ err.\ $0.0$ (PASS) \\
+\bottomrule
+\end{tabularx}
+\caption{Complete Shard~B control suite (\texttt{ALL\_CONTROLS\_PASSED = True}).}
+\label{tab:controls_b}
+\end{table}
 
-\section{Four Surviving Loophole Classes and Formal Trust Boundary}
-Exactly four mechanism classes survive our dual no-go: (1) strictly global $k=0$ non-propagating sequestering (Kaloper--Padilla~\cite{KP2014,KP2015}; unimodular gravity retains the 1-in-$10^{49}$ fine-tuning); (2) super-unitary $p\ge 2$ Lee--Wick / fakeon gravity~\cite{Anselmi2017} ($L_{\mathrm{deg}}(a_e)=736.4\,\mathrm{AU}$ at $p=2$, $40.92\,\mathrm{pc}$ at $p=3$); (3) time-dependent scalar self-tuning beyond GW170817-killed minimal Fab Four and discrete flux landscapes; and (4) multi-particle Fock-space CKN outside single-particle proper-time weights~\cite{BanksDraper2020,BramanteGould2019} (noting Earth density $\rho_\oplus^{1/4}=69.82\,\mathrm{keV}$ fails material restoration).
+\clearpage
+% ============================================================================
+\section{Summary of All 21 Lean 4.36.0 Main Theorems}
+\label{app:lean}
+% ============================================================================
 
-\paragraph{Formal Certificate.}
 \begin{sloppypar}
-\texttt{G2\_Dual\_NoGo\_Theorem.lean} (1,345 lines, 0 Mathlib, SHA-256 \texttt{1de0690a7be69fd1} \texttt{ea260863562166a0} \texttt{96498e87ad2453dd} \texttt{d6ff1db782d58d94}) compiles under Lean~4.36.0 with exit~0, 0 warnings, 0 \texttt{sorry}, and standard axioms across all 21 main theorems (including discrete Neyman--Pearson optimality + ghost counterexample, finite-pole K\"all\'en--Lehmann blocking of all rational $p>1$ + $p=2$ ghost witness, Universal Rational Vainshtein Collapse $\forall q=a/b>1$, and unified single-input \texttt{g2\_dual\_nogo\_master}). Continuous 2D-Fourier plate integrals and astrophysical likelihood calibrations are verified independently in Python (14/14 + 6/6 controls) under Blind Critic G2 sign-off.
+Table~\ref{tab:lean_ledger} catalogs every main theorem certified in \texttt{G2\_Dual\_NoGo\_Theorem.lean} (Lean~4.36.0, 1,345 lines, 0 Mathlib dependencies, SHA-256 \texttt{1de0690a7be69fd1\allowbreak ea260863562166a0\allowbreak 96498e87ad2453dd\allowbreak d6ff1db782d58d94}), together with its verified scope and \texttt{\#print axioms} output.
 \end{sloppypar}
 
-\begin{thebibliography}{12}
-\bibitem{DHK2007} G.~Dvali, S.~Hofmann, and J.~Khoury, \emph{Phys.\ Rev.\ D} \textbf{76}, 084006 (2007), hep-th/0703027.
-\bibitem{Lee2020} J.~G.~Lee et al., \emph{Phys.\ Rev.\ Lett.} \textbf{124}, 101101 (2020), arXiv:2002.11761.
-\bibitem{Adelberger2007} E.~G.~Adelberger et al., \emph{Phys.\ Rev.\ Lett.} \textbf{98}, 131104 (2007).
-\bibitem{MICROSCOPE2022} P.~Touboul et al., \emph{Phys.\ Rev.\ Lett.} \textbf{129}, 121102 (2022).
-\bibitem{GWTC3} R.~Abbott et al.\ (LVK), \emph{Phys.\ Rev.\ D} \textbf{112}, 084080 (2025), arXiv:2112.06861.
-\bibitem{GWTC4} A.~G.~Abac et al.\ (LVK), arXiv:2603.19020 (2026).
-\bibitem{INPOP21a} V.~Mariani et al., \emph{Phys.\ Rev.\ D} \textbf{108}, 024047 (2023), arXiv:2306.07069.
-\bibitem{Battat2008} J.~B.~R.~Battat, C.~W.~Stubbs, and J.~F.~Chandler, \emph{Phys.\ Rev.\ D} \textbf{78}, 022003 (2008), arXiv:0805.4466.
-\bibitem{KP2014} N.~Kaloper and A.~Padilla, \emph{Phys.\ Rev.\ Lett.} \textbf{112}, 091304 (2014), arXiv:1309.6562.
-\bibitem{KP2015} N.~Kaloper and A.~Padilla, \emph{Phys.\ Rev.\ D} \textbf{91}, 103516 (2015), arXiv:1505.01492.
-\bibitem{Anselmi2017} D.~Anselmi, \emph{JHEP} \textbf{06}, 086 (2017), arXiv:1703.04584.
-\bibitem{BanksDraper2020} T.~Banks and P.~Draper, \emph{Phys.\ Rev.\ D} \textbf{101}, 126010 (2020), arXiv:1911.05778.
-\bibitem{BramanteGould2019} J.~Bramante and E.~Gould, arXiv:1910.07905; arXiv:1911.04456.
-\end{thebibliography}
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}c>{\raggedright\arraybackslash}p{5.8cm}>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+\# & Theorem Identifier (\texttt{G2\_Dual\_NoGo.*}) & Formalized Content and Exact Scope & Axioms \\
+\midrule
+1 & \texttt{neyman\_pearson\_sharp\_cutoff\_optimal} & Finite discrete (\texttt{Fin n -> Int}) sharp-cutoff optimality, $0\le w^\star_i\le D$ & \texttt{p, Q} \\
+2 & \texttt{neyman\_pearson\_strict\_swap\_improvement} & Box-feasible discrete uniqueness ($\Delta\rho=0$, strict deficit drop) & \texttt{p, Q} \\
+3 & \texttt{neyman\_pearson\_fails\_without\_nonnegativity} & 2-bin ghost witness ($w_{\mathrm{ghost}}(1)=-1$) beating sharp step ($3 < 5$) & \texttt{p, C, Q} \\
+4 & \texttt{kallen\_lehmann\_ir\_floor} & Finite discrete-pole Stieltjes floor $C_M/(k_E^2+M^2) \le \Ffilt(k_E^2)/k_E^2$ & \texttt{p, Q} \\
+5 & \texttt{kallen\_lehmann\_blocks\_superunitary\_p} & Blocks all rational $p = p_{\mathrm{num}}/p_{\mathrm{den}} > 1$ for any $A/B > 0$ & \texttt{p, C, Q} \\
+6 & \texttt{kallen\_lehmann\_ghost\_cancels\_ir\_floor} & UV-normalized 2-pole ghost ($\rho=[-1,2]$) achieving exact $p=2$ & \texttt{p, Q} \\
+7 & \texttt{case1\_qed\_three\_channel\_floors} & Exact 4th-power density ratios ($51395\times 10^{44}$, $3041\times 10^{47}$, $93944\times 10^{47}$) & \texttt{[]} \\
+8 & \texttt{case1\_uncanceled\_sm\_obstruction} & Chains QED $a_e$ floor + $\rhograv\ge 0 \implies \rho_{\mathrm{tot}} \ge 5.1395\times 10^{48}\,\rhoL$ & \texttt{p, Q} \\
+9 & \texttt{case1\_eotwash\_alone\_insufficient} & Algebraic consistency check for $0 \le \rhograv \le \rhoL$ open window & \texttt{p, Q} \\
+10 & \texttt{case2a\_unitary\_exponent\_max\_at\_one} & Discrete power monotonicity ($0 < p_{\mathrm{num}} \le p_{\mathrm{den}}$): $p=1$ maximizes $\Ldeg$ & \texttt{p, Q} \\
+11 & \texttt{case2a\_smaller\_p\_strictly\_shrinks\_Ldeg} & Strict shrinkage of $\Ldeg$ whenever $p_{\mathrm{num}} < p_{\mathrm{den}}$ & \texttt{p, Q} \\
+12 & \texttt{case2a\_lvk\_gwtc3\_contradiction} & LVK GWTC-3 ceiling $<(232\eV)^4$ ($>4.5\times 10^{28}\times$ below $a_e$) & \texttt{[]} \\
+13 & \texttt{case2a\_inpop21a\_contradiction} & INPOP21a ceiling $<(66\eV)^4$ ($>7.0\times 10^{30}\times$ below $a_e$) & \texttt{[]} \\
+14 & \texttt{case2a\_degrav\_length\_collapse} & Meter-bracket collapse $\Ldeg < 74\,\mathrm{m}$ ($a_e$, $p=1$) & \texttt{p, C, Q} \\
+15 & \texttt{case2a\_degrav\_length\_collapse\_cm} & Sharp cm-bracket collapse $\Ldeg < 73.17\,\mathrm{m}$ ($a_e$, $p=1$) & \texttt{p, C, Q} \\
+16 & \texttt{case2a\_amu\_degrav\_length\_collapse\_cm} & Sharp cm-bracket collapse $\Ldeg < 1.72\,\mathrm{m}$ ($a_\mu$, $p=1$) & \texttt{p, C, Q} \\
+17 & \texttt{vainshtein\_universal\_geometric\_mean\_collapse} & Universal collapse $r_V \le \max(r_s,\Ldeg)$ for all rational $q = a/b > 1$ & \texttt{p, Q} \\
+18 & \texttt{vainshtein\_earth\_sun\_collapse\_corollaries} & Earth $r_V < 4\,\mathrm{m} \ll R_\oplus$; Sun $r_V < 252\,\mathrm{m} \ll R_\odot < 1\AU$ ($q=3$) & \texttt{p, C, Q} \\
+19 & \texttt{case2b\_microscope\_wep\_obstruction} & Connected $q\neq 0$ Uehling bracket $|\delta G_{\mathrm{Ueh}}/G_N| < 10^{-9}$ & \texttt{p, C, Q} \\
+20 & \texttt{surviving\_window\_global\_sequestering\_witness} & Piecewise $G_{\mathrm{eff}}(0)=0$, $G_{\mathrm{eff}}(k^2>0)=G_N$ algebraic consistency & \texttt{p, Q} \\
+21 & \texttt{g2\_dual\_nogo\_master} & Unified single-input synthesis chaining Theorems~7--8, 10, 12--13, 15, 17, 19 & \texttt{p, C, Q} \\
+\bottomrule
+\end{tabularx}
+\caption{Complete ledger of the 21 machine-checked main theorems in \texttt{G2\_Dual\_NoGo\_Theorem.lean}. Axiom abbreviations: \texttt{[]} = axiom-free; \texttt{p} = \texttt{propext}; \texttt{Q} = \texttt{Quot.sound}; \texttt{C} = \texttt{Classical.choice}.}
+\label{tab:lean_ledger}
+\end{table}
+
+\clearpage
+{\small
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+}
 
 \end{document}
