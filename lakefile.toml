@@ -1,0 +1,5 @@
+name = "vacuum_horizon_dual_nogo"
+defaultTargets = ["G2_Dual_NoGo_Theorem"]
+
+[[lean_lib]]
+name = "G2_Dual_NoGo_Theorem"

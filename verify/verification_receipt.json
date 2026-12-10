@@ -1,0 +1,41 @@
+{
+  "item_id": "DOI-66",
+  "repo": "vacuum-horizon-dual-nogo",
+  "verified_utc": "2026-12-10T18:08:00Z",
+  "status": "CERTIFIED",
+  "blind_critic_signoff": "audit/CRITIC_G2_SIGNOFF.md (0 P0, 0 P1)",
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "file": "G2_Dual_NoGo_Theorem.lean",
+    "sha256": "1de0690a7be69fd1ea260863562166a096498e87ad2453ddd6ff1db782d58d94",
+    "exit_code": 0,
+    "sorry_count": 0,
+    "warning_count": 0,
+    "theorem_count": 21,
+    "mathlib_dependencies": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "python_verifiers": [
+    {
+      "script": "verify/shard_a_eotwash_degrav.py",
+      "output": "verify/shard_a_results.json",
+      "exit_code": 0,
+      "controls": "14/14 PASS (2,500-bin HiGHS LP gap 1.20e-5)"
+    },
+    {
+      "script": "verify/shard_b_lvk_vainshtein.py",
+      "output": "verify/shard_b_results.json",
+      "exit_code": 0,
+      "controls": "6/6 PASS (ALL_CONTROLS_PASSED: True)"
+    }
+  ],
+  "manuscript": {
+    "tex": "paper/main.tex",
+    "bib": "paper/references.bib",
+    "pdf": "paper/main.pdf"
+  }
+}

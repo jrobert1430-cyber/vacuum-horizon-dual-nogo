@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, Lean 4 formalization, or verification suite, please cite it as below."
+title: "Holographic Vacuum-Energy Depletion, Unitary Local Degravitation, and Horizon Observability: A Dual No-Go Theorem and Exact Loophole Classification"
+type: software
+version: "1.0.0"
+date-released: "2026-12-10"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+authors:
+  - family-names: "Roberts"
+    given-names: "Josh"
+keywords:
+  - cosmological constant
+  - cohen-kaplan-nelson bound
+  - degravitation
+  - kallen-lehmann unitarity
+  - vainshtein screening
+  - eot-wash torsion balance
+  - microscope equivalence principle
+  - lvk graviton mass
+  - lean 4 formal verification
+abstract: >-
+  Dual no-go theorem and exact four-class loophole classification closing all unitary local
+  split-sector (w_grav != w_QED) holographic vacuum-energy depletion and IR degravitation
+  realizations across 44 decades of distance. Combines exact 2D-Fourier finite-plate Eot-Wash
+  convolution and 2,500-bin HiGHS LP Neyman-Pearson optimality, Kallen-Lehmann unitarity
+  (p <= 1 => L_deg <= 73.16 m), probe-matched GWTC-3 / GWTC-4.0 O4a / INPOP21a / PEP radar
+  exclusions (28-47 orders of magnitude), von Laue re-scoping of MICROSCOPE WEP bounds, and
+  a zero-Mathlib Lean 4.36.0 formal archive (G2_Dual_NoGo_Theorem.lean, 1,345 LOC, 21/21
+  theorems, 0 sorry) establishing Universal Rational Vainshtein Collapse for all q = a/b > 1.
