@@ -1,0 +1,23 @@
+{
+  "title": "Holographic Vacuum-Energy Depletion, Unitary Local Degravitation, and Horizon Observability: A Dual No-Go Theorem and Exact Loophole Classification",
+  "upload_type": "software",
+  "description": "AI-generated research artifact (heuristic guidance and curation: Josh Roberts; zero human authorship of mathematical derivations, Lean 4.36.0 proofs, Python verification scripts, figures, or manuscript prose; not yet human peer-reviewed). Dual no-go theorem and exact four-class loophole classification closing all unitary local split-sector (w_grav != w_QED) holographic vacuum-energy depletion and IR degravitation realizations across 44 decades of distance. Includes a 19-page manuscript (paper/main.pdf), 3 reproducible vector figures, 56 live-verified BibTeX references, Python/SciPy/mpmath verification suites (14/14 Shard A + 6/6 Shard B controls), and a standalone zero-Mathlib Lean 4.36.0 formal archive (G2_Dual_NoGo_Theorem.lean, 1,345 LOC, 21/21 main theorems, 0 sorry) proving Universal Rational Vainshtein Collapse for all q = a/b > 1. Code and Lean proofs are licensed Apache-2.0; manuscript and audit prose are CC-BY-4.0.",
+  "creators": [
+    {
+      "name": "Autonomous AI Research Agents (Heuristic Guidance & Curation: Josh Roberts)"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "cosmological constant problem",
+    "cohen-kaplan-nelson bound",
+    "degravitation",
+    "kallen-lehmann unitarity",
+    "vainshtein screening",
+    "eot-wash torsion balance",
+    "microscope equivalence principle",
+    "lvk graviton mass",
+    "lean 4 formal verification"
+  ],
+  "notes": "Provenance: All derivations, Lean 4.36.0 proofs, Python scripts, figures, and prose were generated autonomously by AI research agents guided strictly by human-supplied reasoning and verification heuristics (Josh Roberts). Dual license: Apache-2.0 (code/Lean) and CC-BY-4.0 (manuscript/prose)."
+}

@@ -4,9 +4,7 @@ title: "Holographic Vacuum-Energy Depletion, Unitary Local Degravitation, and Ho
 type: software
 version: "1.0.0"
 date-released: "2026-12-10"
-license:
-  - Apache-2.0
-  - CC-BY-4.0
+license: Apache-2.0
 authors:
   - name: "Autonomous AI Research Agents (Heuristic Guidance & Curation: Josh Roberts)"
 keywords:
