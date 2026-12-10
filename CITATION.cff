@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this manuscript, Lean 4 formalization, or verification suite, please cite it as below."
+message: "AI-generated research artifact (heuristic guidance & curation: Josh Roberts; no human authorship of derivations, Lean proofs, code, or prose). If you reference this artifact, please cite it as below."
 title: "Holographic Vacuum-Energy Depletion, Unitary Local Degravitation, and Horizon Observability: A Dual No-Go Theorem and Exact Loophole Classification"
 type: software
 version: "1.0.0"
@@ -8,8 +8,7 @@ license:
   - Apache-2.0
   - CC-BY-4.0
 authors:
-  - family-names: "Roberts"
-    given-names: "Josh"
+  - name: "Autonomous AI Research Agents (Heuristic Guidance & Curation: Josh Roberts)"
 keywords:
   - cosmological constant
   - cohen-kaplan-nelson bound

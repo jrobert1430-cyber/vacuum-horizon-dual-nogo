@@ -16,7 +16,7 @@
   citecolor=teal!60!black,
   urlcolor=blue!55!black,
   pdftitle={Holographic Vacuum-Energy Depletion, Unitary Local Degravitation, and Horizon Observability: A Dual No-Go Theorem and Exact Loophole Classification},
-  pdfauthor={Josh Roberts}
+  pdfauthor={Autonomous AI Research Agents (Heuristic Guidance and Curation: Josh Roberts)}
 ]{hyperref}
 
 \numberwithin{equation}{section}
@@ -57,7 +57,8 @@
 
 \title{\vspace{-1.2em}\textbf{Holographic Vacuum-Energy Depletion, Unitary Local Degravitation, and Horizon Observability: A Dual No-Go Theorem and Exact Loophole Classification}}
 
-\author{Josh Roberts\thanks{Standalone reproducibility package, verified scripts, and Lean~4.36.0 proof archive (\texttt{G2\_Dual\_NoGo\_Theorem.lean}, SHA-256 \texttt{1de0690a7be69fd1\allowbreak ea260863562166a0\allowbreak 96498e87ad2453dd\allowbreak d6ff1db782d58d94}).}}
+\author{Autonomous AI Research Agents\\
+\normalsize\textnormal{Heuristic Guidance \& Curation: Josh Roberts}\thanks{There was no human authorship of the mathematical derivations, Lean~4.36.0 proofs, Python verification scripts, figures, or manuscript prose. Human intervention (Josh Roberts) was restricted strictly to supplying high-level problem framing and epistemic/reasoning heuristics for autonomous LLM research agents, and curating the resulting repository (see Section~\ref{sec:disclosure}). Lean~4.36.0 proof archive: \texttt{G2\_Dual\_NoGo\_Theorem.lean} (SHA-256 \texttt{1de0690a7be69fd1\allowbreak ea260863562166a0\allowbreak 96498e87ad2453dd\allowbreak d6ff1db782d58d94}).}}
 
 \date{December 10, 2026}
 
@@ -562,8 +563,11 @@ Formal verification is only as honest as its declared boundary between kernel-ch
   \item \emph{Verified independently in Python (\texttt{verify/}):} Continuous 2D-Fourier finite-plate slab integrations, 2,500-bin HiGHS linear programming, continuous branch-cut Stieltjes reconstructions at 50-digit precision (\texttt{mpmath}), exact non-asymptotic Angeli--Marinova Uehling quadratures, and astrophysical GW/ephemeris likelihood mappings (14/14 Shard~A controls + 6/6 Shard~B control suites; Appendix~\ref{app:numerics}).
 \end{itemize}
 
-\subsection{Methodology and AI-Assistance Disclosure}
-In accordance with transparent scientific reporting standards, the derivation, numerical verification, adversarial red-teaming, and Lean~4.36.0 formalization of this work were conducted using an AI-assisted multi-agent research workflow (the Alp\"oge~B.6 Epistemic Swarm Protocol) under human authorship and oversight. Independent exploratory shards (\texttt{G2-A}, \texttt{G2-B}, \texttt{G2-C}) were subjected to an adversarial blind-critic audit (\texttt{audit/CRITIC\_G2\_SIGNOFF.md}) that identified and forced remediation of one critical conceptual error (the von~Laue re-scoping of MICROSCOPE Case~2B) and ten substantive technical defects (including retracting Model~B-i due to timelike blowup, replacing pointwise E\"ot-Wash proxies with exact 2D-Fourier finite-plate convolution, removing an unphysical MYW $v=p/E$ artifact in LIV $p=1/2$, generalizing Vainshtein collapse to all positive rationals, and enforcing box feasibility in Lean) before achieving certified sign-off (\texttt{0 residual P0 / 0 residual P1}). All numerical scripts, JSON receipts, live-verified bibliography audits (\texttt{audit/CITATION\_AUDIT.md}), and the zero-Mathlib Lean~4.36.0 proof file are publicly archived for independent one-command verification.
+\subsection{Methodology and Provenance Disclosure}
+\label{sec:disclosure}
+To ensure complete scientific transparency, we state the exact provenance of this document upfront: \textbf{there was no human authorship of the mathematical derivations, symbolic computations, numerical scripts, Lean~4.36.0 proofs, figures, or manuscript prose.} All technical work---including exploratory shards (\texttt{G2-A}, \texttt{G2-B}, \texttt{G2-C}), numerical verification code, adversarial blind-critic auditing (\texttt{audit/CRITIC\_G2\_SIGNOFF.md}), Lean~4.36.0 proof synthesis, live bibliography auditing, and manuscript drafting---was performed autonomously by large-language-model (LLM) research agents operating under an epistemic swarm workflow. Human intervention (Josh Roberts) was restricted strictly to high-level problem selection, supplying general reasoning and verification heuristics (requiring decoupled blind-critic falsification, independent numerical checks, live citation checks, and standalone formal verification), and curating the resulting repository.
+
+Accordingly, readers should place \emph{zero} epistemic weight on authorial authority or unverified prose, and this work has \textbf{not yet undergone external human peer review}. During automated adversarial blind-critic review, the workflow identified and forced remediation of one critical conceptual error (the von~Laue re-scoping of MICROSCOPE Case~2B) and ten substantive technical defects (including retracting Model~B-i due to timelike blowup, replacing pointwise E\"ot-Wash proxies with exact 2D-Fourier finite-plate convolution, removing an unphysical MYW $v=p/E$ artifact in LIV $p=1/2$, generalizing Vainshtein collapse to all positive rationals, and enforcing box feasibility in Lean) before achieving certified internal sign-off (\texttt{0 residual P0 / 0 residual P1}). All claims stand solely on the publicly archived deterministic verification artifacts: the zero-Mathlib Lean~4.36.0 proof archive, the standalone Python scripts (\texttt{make all}), and the live-verified bibliography audit (\texttt{audit/CITATION\_AUDIT.md}).
 
 % ============================================================================
 \section{Conclusions and Experimental / Theoretical Outlook}

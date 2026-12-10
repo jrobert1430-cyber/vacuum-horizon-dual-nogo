@@ -1,14 +1,14 @@
 # Holographic Vacuum-Energy Depletion, Unitary Local Degravitation, and Horizon Observability: A Dual No-Go Theorem and Exact Loophole Classification (`DOI-66`)
 
-**Author:** Josh Roberts  
+**Provenance:** Autonomous AI Research Agents (Heuristic Guidance & Curation: Josh Roberts — no human authorship of derivations, proofs, code, or prose; not yet human peer-reviewed)  
 **Date:** 2026-12-10  
 **License:** Dual `Apache-2.0` (code, verification scripts, Lean 4 proofs) + `CC-BY-4.0` (manuscript & audit prose)
 
-Complete, self-contained **18-page** journal-ready LaTeX manuscript (`paper/main.pdf`, 3 publication-grade vector PDF figures, 56 live-verified BibTeX references), first-principles Python/SciPy/mpmath verification suite, Blind-Critic certification, and zero-Mathlib **Lean 4.36.0** formal proof archive establishing a unified dual no-go theorem over split-sector holographic vacuum-energy depletion ($w_{\mathrm{grav}} \neq w_{\mathrm{QED}}$) and unitary local infrared degravitation across 44 decades of distance ($10^{-18}\,\mathrm{m}$ to $H_0^{-1}$), together with an exact four-class classification of surviving loopholes.
+Complete, self-contained **19-page** journal-ready LaTeX manuscript (`paper/main.pdf`, 3 publication-grade vector PDF figures, 56 live-verified BibTeX references), first-principles Python/SciPy/mpmath verification suite, Blind-Critic certification, and zero-Mathlib **Lean 4.36.0** formal proof archive establishing a unified dual no-go theorem over split-sector holographic vacuum-energy depletion ($w_{\mathrm{grav}} \neq w_{\mathrm{QED}}$) and unitary local infrared degravitation across 44 decades of distance ($10^{-18}\,\mathrm{m}$ to $H_0^{-1}$), together with an exact four-class classification of surviving loopholes.
 
 ---
 
-## Why This Matters (Plain-English Intuition — Register A)
+## Physical Summary
 
 Once precision QED ($a_e, a_\mu$) closes universal Schwinger proper-time holographic depletion by `48–52` orders of magnitude, proposals to rescue vacuum-energy suppression routinely invoke one of three escapes:
 
@@ -18,14 +18,14 @@ Once precision QED ($a_e, a_\mu$) closes universal Schwinger proper-time hologra
 
 ---
 
-## Verified Specification & Surviving Loophole Classes (Register B)
+## Verified Specification & Surviving Loophole Classes
 
 - **Lean 4.36.0 Kernel Archive:** [`G2_Dual_NoGo_Theorem.lean`](G2_Dual_NoGo_Theorem.lean) (`1,345` LOC, `21/21` main theorems, `0 sorry`, `0` warnings, `0` Mathlib dependencies, standard axioms only, SHA-256 `1de0690a7be69fd1ea260863562166a096498e87ad2453ddd6ff1db782d58d94`). Proves discrete Neyman–Pearson sharp-cutoff optimality + box-feasible uniqueness + ghost counterexample, finite-pole Källén–Lehmann blocking of all rational $p > 1$ + explicit $p = 2$ ghost witness, Universal Rational Vainshtein Collapse $\forall q = a/b > 1$, and the unified single-input `g2_dual_nogo_master`.
 - **Independent Python Verification (`verify/`):**
   - `verify/shard_a_eotwash_degrav.py` (`14/14` controls, `max_rel_err = 2.560e-16`): Exact 2D-Fourier finite-plate Eöt-Wash convolution (`2,500`-bin HiGHS LP optimality gap `1.20e-5`), Adelberger 2007 $k=3$ bound, Källén–Lehmann degravitation limits, and exact non-asymptotic Angeli–Marinova MICROSCOPE Uehling/Lamb/QCD bounds.
   - `verify/shard_b_lvk_vainshtein.py` (`6/6` control suites, `mpmath.dps = 50`, `ALL_CONTROLS_PASSED = True`): Probe-matched LVK GWTC-3 / GWTC-4.0 O4a (`arXiv:2603.19020`) / INPOP21a / PEP radar DGP exclusions, physical-$v_g$ LIV bounds, adversarial large-$c_3$ / chameleon / nonlocal timelike-blowup closures.
 - **Publication Manuscript, Figures, & Live Bibliography Audit (`paper/`, `audit/`):**
-  - `paper/main.tex` → `paper/main.pdf` (`18` pages, `0` errors, `0` undefined citations/references, `9` tables, `3` vector PDF figures, full derivations, Lean trust boundary, Methodology & AI-Assistance Disclosure, and Appendices A & B).
+  - `paper/main.tex` → `paper/main.pdf` (`19` pages, `0` errors, `0` undefined citations/references, `9` tables, `3` vector PDF figures, full derivations, Lean trust boundary, Methodology & Provenance Disclosure, and Appendices A & B).
   - `paper/make_figures.py` → `paper/figures/fig1_44decade_exclusion_map.pdf`, `paper/figures/fig2_eotwash_neyman_pearson.pdf`, `paper/figures/fig3_vainshtein_and_microscope.pdf`.
   - `paper/references.bib` (`56` live-verified entries against arXiv API & CrossRef REST API) + [`audit/CITATION_AUDIT.md`](audit/CITATION_AUDIT.md) (documenting all `6` mismatches caught and fixed from the original bibliography).
 - **Exact Four Surviving Loophole Classes (Explicit Scope Boundaries):**
