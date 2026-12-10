@@ -2,7 +2,9 @@ cff-version: 1.2.0
 message: "AI-generated research artifact (heuristic guidance & curation: Josh Roberts; no human authorship of derivations, Lean proofs, code, or prose). If you reference this artifact, please cite it as below."
 title: "Holographic Vacuum-Energy Depletion, Unitary Local Degravitation, and Horizon Observability: A Dual No-Go Theorem and Exact Loophole Classification"
 type: software
-version: "1.0.0"
+version: "1.0.1"
+doi: 10.5281/zenodo.25069395
+repository-code: "https://github.com/jrobert1430-cyber/vacuum-horizon-dual-nogo"
 date-released: "2026-12-10"
 license: Apache-2.0
 authors:

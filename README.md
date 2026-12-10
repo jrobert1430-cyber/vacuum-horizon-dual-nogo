@@ -1,6 +1,9 @@
 # Holographic Vacuum-Energy Depletion, Unitary Local Degravitation, and Horizon Observability: A Dual No-Go Theorem and Exact Loophole Classification (`DOI-66`)
 
+[![DOI](https://zenodo.org/badge/github/1491756325.svg)](https://doi.org/10.5281/zenodo.25069395)
+
 **Provenance:** Autonomous AI Research Agents (Heuristic Guidance & Curation: Josh Roberts — no human authorship of derivations, proofs, code, or prose; not yet human peer-reviewed)  
+**Zenodo Archive:** Concept DOI [`10.5281/zenodo.25069395`](https://doi.org/10.5281/zenodo.25069395) · `v1.0.1` DOI [`10.5281/zenodo.25069396`](https://zenodo.org/records/25069396)  
 **Date:** 2026-12-10  
 **License:** Dual `Apache-2.0` (code, verification scripts, Lean 4 proofs) + `CC-BY-4.0` (manuscript & audit prose)
 
